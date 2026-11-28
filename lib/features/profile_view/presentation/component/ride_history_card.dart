@@ -23,6 +23,7 @@ class RideHistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final imageWidth = (0.14.w).clamp(48.0, 74.0);
     final imageHeight = (0.06.h).clamp(42.0, 62.0);
 
@@ -32,9 +33,11 @@ class RideHistoryCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 0.018.h),
         padding: EdgeInsets.symmetric(horizontal: 0.04.w, vertical: 0.015.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade200),
+          border: Border.all(
+            color: colorScheme.outline.withValues(alpha: 0.35),
+          ),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -59,7 +62,7 @@ class RideHistoryCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: (0.032.w).clamp(11.5, 14.0),
                         fontWeight: FontWeight.w600,
-                        color: Colors.grey.shade700,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -103,10 +106,10 @@ class RideHistoryCard extends StatelessWidget {
                     errorBuilder: (context, error, stackTrace) => Container(
                       width: imageWidth,
                       height: imageHeight,
-                      color: Colors.grey.shade200,
-                      child: const Icon(
+                      color: colorScheme.surfaceContainer,
+                      child: Icon(
                         Icons.directions_bus,
-                        color: Colors.grey,
+                        color: colorScheme.outline,
                       ),
                     ),
                   ),
@@ -123,7 +126,7 @@ class RideHistoryCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: (0.04.w).clamp(14.0, 17.0),
                           fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          color: colorScheme.onSurface,
                         ),
                       ),
                       SizedBox(height: 0.004.h),
@@ -136,7 +139,7 @@ class RideHistoryCard extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: date.toLowerCase() == 'today'
                               ? Colors.red
-                              : Colors.grey.shade500,
+                              : colorScheme.outline,
                         ),
                       ),
                     ],

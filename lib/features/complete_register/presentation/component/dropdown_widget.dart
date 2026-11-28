@@ -2,7 +2,6 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
-import 'package:isco_bus/core/theme/app_colors.dart';
 
 class DropdownWidget extends StatelessWidget {
   const DropdownWidget({
@@ -125,7 +124,7 @@ class DropdownWidget extends StatelessWidget {
                           border: Border.all(
                             color: field.hasError
                                 ? Colors.red
-                                : Colors.black45,
+                                : Theme.of(context).colorScheme.outline,
                           ),
                         ),
                     elevation: buttonElevation,
@@ -133,15 +132,18 @@ class DropdownWidget extends StatelessWidget {
                   iconStyleData: IconStyleData(
                     icon: icon ?? const Icon(Icons.arrow_drop_down),
                     iconSize: iconSize ?? 0.06.w,
-                    iconEnabledColor: AppColors.darkBlack,
-                    iconDisabledColor: AppColors.darkBlack,
+                    iconEnabledColor: Theme.of(context).colorScheme.onSurface,
+                    iconDisabledColor: Theme.of(context).colorScheme.onSurface,
                   ),
                   dropdownStyleData: DropdownStyleData(
                     maxHeight: dropdownHeight ?? 0.25.h,
                     width: dropdownWidth ?? 0.9.w,
                     padding: dropdownPadding,
                     decoration: dropdownDecoration ??
-                        BoxDecoration(borderRadius: BorderRadius.circular(14)),
+                        BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
                     elevation: dropdownElevation ?? 8,
                     scrollbarTheme: ScrollbarThemeData(
                       radius: scrollbarRadius ?? const Radius.circular(40),

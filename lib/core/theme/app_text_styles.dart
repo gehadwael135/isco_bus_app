@@ -7,7 +7,7 @@ class AppTextStyles {
   AppTextStyles._();
 
  
-  // Display
+ 
   
 
   static const TextStyle displayLarge = TextStyle(
@@ -22,8 +22,7 @@ class AppTextStyles {
     fontWeight: FontWeight.bold,
   );
 
-  // ============================================================
-  // Headline
+  
   
 
   static const TextStyle headlineLarge = TextStyle(
@@ -44,8 +43,7 @@ class AppTextStyles {
     fontWeight: FontWeight.w600,
   );
 
-  // ============================================================
-  // Title
+ 
   
 
   static const TextStyle titleLarge = TextStyle(
@@ -66,8 +64,7 @@ class AppTextStyles {
     fontWeight: FontWeight.w600,
   );
 
-  // ============================================================
-  // Body
+ 
   
 
   static const TextStyle bodyLarge = TextStyle(
@@ -86,8 +83,6 @@ class AppTextStyles {
     fontSize: 12,
   );
 
-  // ============================================================
-  // Label
   
 
   static const TextStyle labelLarge = TextStyle(

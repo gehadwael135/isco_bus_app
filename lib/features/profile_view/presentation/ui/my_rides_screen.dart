@@ -14,7 +14,7 @@ class MyRidesScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => SettingsCubit(),
       child: Scaffold(
-        backgroundColor: const Color(0xFFFAFAFA),
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -22,7 +22,7 @@ class MyRidesScreen extends StatelessWidget {
           leading: IconButton(
             icon: Icon(
               Icons.arrow_back_ios_new,
-              color: Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               size: (0.05.w).clamp(18.0, 24.0),
             ),
             onPressed: () => Navigator.pop(context),
@@ -30,7 +30,7 @@ class MyRidesScreen extends StatelessWidget {
           title: Text(
             'My Ride',
             style: textTheme.titleLarge!.copyWith(
-              color: Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               fontSize: (0.045.w).clamp(16.0, 21.0),
               fontWeight: FontWeight.bold,
             ),
@@ -62,7 +62,9 @@ class MyRidesScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: (0.035.w).clamp(12.5, 15.5),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.grey.shade700,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                                   ),
                                 ),
                               ),
@@ -78,7 +80,9 @@ class MyRidesScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: (0.035.w).clamp(12.5, 15.5),
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.grey.shade700,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                                   ),
                                 ),
                               ),

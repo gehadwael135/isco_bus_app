@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -28,7 +29,6 @@ class HomeScreen extends StatelessWidget {
                 width: w.clamp(0.0, 520.0),
                 child: Column(
                   children: [
-                   
                     Expanded(
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
@@ -40,7 +40,7 @@ class HomeScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildHeader(context, compact),
+                            buildHeader(context, compact),
                             SizedBox(height: compact ? 8 : 14),
                             FittedBox(
                               fit: BoxFit.scaleDown,
@@ -61,7 +61,6 @@ class HomeScreen extends StatelessWidget {
                             ),
                             SizedBox(height: compact ? 4 : 8),
 
-                           
                             Expanded(
                               child: LayoutBuilder(
                                 builder: (context, imgConstraints) {
@@ -76,7 +75,7 @@ class HomeScreen extends StatelessWidget {
                                         child: SizedBox(
                                           height: compact
                                               ? imgH * 0.88
-                                              : imgH * 0.72,
+                                              : imgH * 0.95,
                                           width: imgW,
                                           child: Image.asset(
                                             "assets/images/باصص 1.png",
@@ -91,7 +90,7 @@ class HomeScreen extends StatelessWidget {
                                             height: imgH * 0.36,
                                             child: Image.asset(
                                               "assets/images/Car.png",
-                                              width: (imgW * 0.58)
+                                              width: (imgW * 0.68)
                                                   .clamp(140.0, 230.0),
                                               fit: BoxFit.contain,
                                             ),
@@ -102,9 +101,8 @@ class HomeScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            SizedBox(height: compact ? 4 : 8),
+                            SizedBox(height: compact ? 3 : 2),
 
-                            
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -156,7 +154,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
 
-                   
+                    
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.fromLTRB(
@@ -165,21 +163,21 @@ class HomeScreen extends StatelessWidget {
                         (w * 0.05).clamp(16.0, 24.0),
                         (compact ? 10 : 14) + navClearance + bottomInset,
                       ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.onSurface,
-                        borderRadius: const BorderRadius.vertical(
+                      decoration: const BoxDecoration(
+                        color: AppColors.darkBlack,
+                        borderRadius: BorderRadius.vertical(
                           top: Radius.circular(32),
                         ),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _buildRoute(context, compact),
+                          buildRoute(context, compact),
                           SizedBox(height: compact ? 10 : 16),
                           Row(
                             children: [
                               Expanded(
-                                child: _buildActionButton(
+                                child: buildActionButton(
                                   context,
                                   "assets/images/location-location-pin-location-icon-transparent-free-png 1.png",
                                   "Drive Map",
@@ -188,7 +186,7 @@ class HomeScreen extends StatelessWidget {
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: _buildActionButton(
+                                child: buildActionButton(
                                   context,
                                   "assets/images/opop 1.png",
                                   "My QR Code",
@@ -217,7 +215,7 @@ class HomeScreen extends StatelessWidget {
                                       maxLines: 1,
                                       style: theme.textTheme.titleMedium!
                                           .copyWith(
-                                            color: theme.colorScheme.onPrimary,
+                                            color: AppColors.white,
                                             fontSize: compact ? 14 : null,
                                           ),
                                     ),
@@ -239,7 +237,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, bool compact) {
+  Widget buildHeader(BuildContext context, bool compact) {
     final theme = Theme.of(context);
     final double boxH = compact ? 44 : 54;
     final lightGray = theme.colorScheme.surfaceContainerHighest;
@@ -301,8 +299,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRoute(BuildContext context, bool compact) {
-    final theme = Theme.of(context);
+  Widget buildRoute(BuildContext context, bool compact) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -333,15 +330,15 @@ class HomeScreen extends StatelessWidget {
         Expanded(
           child: Column(
             children: [
-              _buildPlaceRow(context, "Pickup", "Zagazig", compact),
+              buildPlaceRow(context, "Pickup", "Zagazig", compact),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: compact ? 3 : 7),
                 child: Row(
                   children: [
-                    Expanded(
+                    const Expanded(
                       child: Divider(
                         thickness: 0.5,
-                        color: theme.colorScheme.outline,
+                        color: AppColors.secondaryGray,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -354,7 +351,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              _buildPlaceRow(
+              buildPlaceRow(
                 context,
                 "Destination",
                 "Zagazig National University",
@@ -367,7 +364,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPlaceRow(
+  Widget buildPlaceRow(
     BuildContext context,
     String title,
     String value,
@@ -383,7 +380,7 @@ class HomeScreen extends StatelessWidget {
               Text(
                 title,
                 style: theme.textTheme.displayMedium!.copyWith(
-                  color: theme.colorScheme.onPrimary,
+                  color: AppColors.white,
                   fontSize: compact ? 16 : 18,
                 ),
               ),
@@ -393,7 +390,7 @@ class HomeScreen extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelMedium!.copyWith(
-                  color: theme.colorScheme.outline,
+                  color: AppColors.secondaryGray,
                   fontSize: compact ? 12 : null,
                 ),
               ),
@@ -401,12 +398,12 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        _buildCloseButton(context, compact),
+        buildCloseButton(compact),
       ],
     );
   }
 
-  Widget _buildActionButton(
+  Widget buildActionButton(
     BuildContext context,
     String icon,
     String label,
@@ -417,9 +414,9 @@ class HomeScreen extends StatelessWidget {
       width: double.infinity,
       height: compact ? 42 : 48,
       borderRadius: 17,
-      colors: [
-        theme.colorScheme.secondaryContainer,
-        theme.colorScheme.onSurface,
+      colors: const [
+        AppColors.darkGray,
+        AppColors.darkBlack,
       ],
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
@@ -441,7 +438,7 @@ class HomeScreen extends StatelessWidget {
                 label,
                 maxLines: 1,
                 style: theme.textTheme.labelLarge!.copyWith(
-                  color: theme.colorScheme.outline,
+                  color: AppColors.white,
                   fontSize: compact ? 12 : null,
                 ),
               ),
@@ -452,18 +449,18 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCloseButton(BuildContext context, bool compact) {
+  Widget buildCloseButton(bool compact) {
     final size = compact ? 20.0 : 24.0;
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.outline,
+        color: AppColors.secondaryGray,
       ),
       child: Icon(
         Icons.close_sharp,
-        color: Theme.of(context).colorScheme.onSurface,
+        color: AppColors.darkBlack,
         size: compact ? 11 : 13,
       ),
     );

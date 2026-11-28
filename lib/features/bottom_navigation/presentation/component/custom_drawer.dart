@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
+import 'package:isco_bus/core/theme/cubit/theme_cubit.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -17,6 +19,9 @@ class CustomDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = context.watch<ThemeCubit>().state;
+    final isLight = themeMode == ThemeMode.light;
+    final isDark = themeMode == ThemeMode.dark;
     final drawerWidth = (0.75.w).clamp(245.0, 360.0);
     final headerCardWidth = (drawerWidth - (0.08.w)).clamp(210.0, 320.0);
     final avatarRadius = (0.06.w).clamp(20.0, 30.0);
@@ -85,7 +90,11 @@ class CustomDrawer extends StatelessWidget {
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
-                                            color: const Color(0xff3B3B3B),
+                                            color: isDark
+                                                ? AppColors.white.withValues(
+                                                    alpha: 0.7,
+                                                  )
+                                                : const Color(0xff3B3B3B),
                                             fontSize: (0.032.w)
                                                 .clamp(11.5, 14.5),
                                           ),
@@ -245,52 +254,78 @@ class CustomDrawer extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Flexible(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.wb_sunny,
-                                  color: AppColors.white,
-                                  size: (0.045.w).clamp(16.0, 21.0),
-                                ),
-                                SizedBox(width: 0.015.w),
-                                Flexible(
-                                  child: Text(
-                                    'Light',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: AppColors.white,
-                                      fontSize: (0.034.w).clamp(12.0, 15.0),
+                            child: GestureDetector(
+                              onTap: () =>
+                                  context.read<ThemeCubit>().setLightMode(),
+                              behavior: HitTestBehavior.opaque,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.wb_sunny,
+                                    color: isLight
+                                        ? AppColors.white
+                                        : Colors.white60,
+                                    size: (0.045.w).clamp(16.0, 21.0),
+                                  ),
+                                  SizedBox(width: 0.015.w),
+                                  Flexible(
+                                    child: Text(
+                                      'Light',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: isLight
+                                            ? AppColors.white
+                                            : Colors.white60,
+                                        fontSize:
+                                            (0.034.w).clamp(12.0, 15.0),
+                                        fontWeight: isLight
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                           SizedBox(width: 0.08.w),
                           Flexible(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.nightlight,
-                                  color: Colors.white60,
-                                  size: (0.045.w).clamp(16.0, 21.0),
-                                ),
-                                SizedBox(width: 0.015.w),
-                                Flexible(
-                                  child: Text(
-                                    'Dark',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: Colors.white60,
-                                      fontSize: (0.034.w).clamp(12.0, 15.0),
+                            child: GestureDetector(
+                              onTap: () =>
+                                  context.read<ThemeCubit>().setDarkMode(),
+                              behavior: HitTestBehavior.opaque,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.nightlight,
+                                    color: isDark
+                                        ? AppColors.white
+                                        : Colors.white60,
+                                    size: (0.045.w).clamp(16.0, 21.0),
+                                  ),
+                                  SizedBox(width: 0.015.w),
+                                  Flexible(
+                                    child: Text(
+                                      'Dark',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: isDark
+                                            ? AppColors.white
+                                            : Colors.white60,
+                                        fontSize:
+                                            (0.034.w).clamp(12.0, 15.0),
+                                        fontWeight: isDark
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],

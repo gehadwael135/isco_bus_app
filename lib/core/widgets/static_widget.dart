@@ -14,7 +14,7 @@ Widget staticText(BuildContext context) => RichText(
       TextSpan(
         text: 'Terms',
         style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: AppColors.darkBlack,
+          color: Theme.of(context).colorScheme.onSurface,
           fontWeight: .bold,
         ),
       ),
@@ -22,7 +22,7 @@ Widget staticText(BuildContext context) => RichText(
       TextSpan(
         text: 'Privacy Policy',
         style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: AppColors.darkBlack,
+          color: Theme.of(context).colorScheme.onSurface,
           fontWeight: .bold,
         ),
       ),
@@ -90,7 +90,7 @@ Widget staticText(BuildContext context) => RichText(
                       style: Theme.of(context).textTheme.displayLarge!.copyWith(
                         fontWeight: .w600,
                         fontSize: 20,
-                        color: AppColors.lightTextColor,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     SizedBox(height: 0.01.h),
@@ -101,7 +101,7 @@ Widget staticText(BuildContext context) => RichText(
                       style: Theme.of(context).textTheme.labelLarge!.copyWith(
                         fontWeight: .w500,
 
-                        color: AppColors.lightTextColor,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],

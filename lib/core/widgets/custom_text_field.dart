@@ -38,7 +38,7 @@ class CustomTextField extends StatelessWidget {
        
         width: width,
         child: TextFormField(
-          cursorColor: AppColors.darkBlack,
+          cursorColor: Theme.of(context).colorScheme.onSurface,
           keyboardType: keyboardType,
           maxLength:maxLength ,
            buildCounter: (
@@ -71,13 +71,15 @@ class CustomTextField extends StatelessWidget {
               hintText,
               style: Theme.of(
                 context,
-              ).textTheme.bodySmall!.copyWith(color: AppColors.darkGray),
+              ).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
 constraints: BoxConstraints(
   minHeight: height ?? 0.06.h,
 ),
             filled: true,
-            fillColor: AppColors.lightGray,
+            fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 width: 0.5,
@@ -89,7 +91,9 @@ constraints: BoxConstraints(
               borderRadius: BorderRadius.circular(12),
             ) ,
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.darkBlack),
+              borderSide: BorderSide(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
+import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
@@ -21,12 +22,14 @@ class CustomBottomNavigationBar extends StatelessWidget {
       height: 0.08.h,
       decoration: !isHomeTab
           ? BoxDecoration(
-              color: Colors.white.withOpacity(
-                0.85,
-              ), 
+              color: Theme.of(context).colorScheme.surface.withValues(
+                alpha: 0.85,
+              ),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(
-                color: Colors.grey.withOpacity(0.25), 
+                color: Theme.of(context).colorScheme.outline.withValues(
+                  alpha: 0.25,
+                ),
                 width: 1,
               ),
               boxShadow: [
@@ -95,7 +98,9 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   ],
                 )
               : null,
-          color: (isSelected && !isHomeMode) ? Colors.white : null,
+          color: (isSelected && !isHomeMode)
+              ? Theme.of(context).colorScheme.surface
+              : null,
           shape: BoxShape.rectangle,
           borderRadius: BorderRadius.circular(20),
           boxShadow: isSelected
@@ -120,7 +125,9 @@ class CustomBottomNavigationBar extends StatelessWidget {
         ),
         child: Icon(
           icon,
-          color: isHomeMode ? Colors.white : Colors.black87,
+          color: isHomeMode
+              ? AppColors.white
+              : Theme.of(context).colorScheme.onSurface,
           size: isSelected ? 26 : 22,
         ),
       ),

@@ -10,36 +10,38 @@ class AppTheme {
   AppTheme._();
 
   
-  // LIGHT THEME
+ 
   
   static final ThemeData lightTheme = ThemeData(
     useMaterial3: true,
 
-    // ==========================================================
-    // Color Scheme
-
+ 
+   
     colorScheme: ColorScheme.light(
       primary: AppColors.brightRed,
       onPrimary: AppColors.white,
 
       secondary: AppColors.secondary,
       onSecondary: AppColors.white,
-secondaryContainer: AppColors.darkGray,
+      secondaryContainer: AppColors.darkGray,
       error: AppColors.error,
       onPrimaryContainer: AppColors.thirdGray.withOpacity(0.2),
 
       surface: AppColors.white,
       onSurface: AppColors.darkBlack,
+      onSurfaceVariant: AppColors.darkGray,
+
+      surfaceContainerLow: const Color(0xFFFAFAFA),
+      surfaceContainer: AppColors.gray,
+      surfaceContainerHighest: AppColors.lightGray,
 
       outline: AppColors.secondaryGray,
     ),
 
-    // ==========================================================
-    // Scaffold
+    
     scaffoldBackgroundColor: AppColors.white,
 
-    // ==========================================================
-    // AppBar
+    
     
     appBarTheme: AppBarTheme(
       
@@ -61,8 +63,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Text
+    
     
     textTheme: const TextTheme(
       displayLarge: AppTextStyles.displayLarge,
@@ -85,8 +86,7 @@ secondaryContainer: AppColors.darkGray,
       labelSmall: AppTextStyles.labelSmall,
     ),
 
-    // ==========================================================
-    // Elevated Button
+    
    
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -113,8 +113,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Text Button
+    
     
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
@@ -127,8 +126,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Input Fields
+   
    
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -198,8 +196,7 @@ secondaryContainer: AppColors.darkGray,
       suffixIconColor: AppColors.secondaryGray,
     ),
 
-    // ==========================================================
-    // Card
+   
     
     cardTheme: CardThemeData(
       color: AppColors.white,
@@ -213,8 +210,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Divider
+    
     
     dividerTheme: const DividerThemeData(
       color: AppColors.secondaryGray,
@@ -222,16 +218,14 @@ secondaryContainer: AppColors.darkGray,
       space: 1,
     ),
 
-    // ==========================================================
-    // Icon
+   
     
     iconTheme: const IconThemeData(
       color: AppColors.black,
       size: AppSizes.iconM,
     ),
 
-    // ==========================================================
-    // Navigation Bar
+    
     
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.white,
@@ -249,8 +243,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Bottom Navigation Bar
+    
    
     bottomNavigationBarTheme:
         const BottomNavigationBarThemeData(
@@ -261,8 +254,7 @@ secondaryContainer: AppColors.darkGray,
       type: BottomNavigationBarType.fixed,
     ),
 
-    // ==========================================================
-    // Dialog
+    
     
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.white,
@@ -278,8 +270,7 @@ secondaryContainer: AppColors.darkGray,
       contentTextStyle: AppTextStyles.bodyMedium,
     ),
 
-    // ==========================================================
-    // Bottom Sheet
+    
     
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.white,
@@ -287,8 +278,7 @@ secondaryContainer: AppColors.darkGray,
       showDragHandle: true,
     ),
 
-    // ==========================================================
-    // SnackBar
+   
     
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.darkBlack,
@@ -307,46 +297,47 @@ secondaryContainer: AppColors.darkGray,
       behavior: SnackBarBehavior.floating,
     ),
 
-    // ==========================================================
-    // Drawer
+   
     
     drawerTheme: const DrawerThemeData(
       backgroundColor: AppColors.white,
     ),
   );
 
-  // ============================================================
-  // DARK THEME
+  
   
   static final ThemeData darkTheme = ThemeData(
     useMaterial3: true,
 
-    // ==========================================================
-    // Color Scheme
     
-    colorScheme: const ColorScheme.dark(
+    colorScheme: ColorScheme.dark(
       primary: AppColors.primaryRed,
       onPrimary: AppColors.white,
 
       secondary: AppColors.secondary,
       onSecondary: AppColors.white,
+      secondaryContainer: AppColors.darkGray,
+      onPrimaryContainer: AppColors.thirdGray.withOpacity(0.2),
 
       error: AppColors.error,
       onError: AppColors.white,
 
       surface: AppColors.darkBlack,
       onSurface: AppColors.white,
+      onSurfaceVariant: AppColors.secondaryGray,
+
+      surfaceContainerLow: AppColors.dark,
+      surfaceContainer: const Color(0xFF2A2A2A),
+      surfaceContainerHighest: const Color(0xFF242424),
 
       outline: AppColors.secondaryGray,
     ),
 
-    // ==========================================================
-    // Scaffold
+   
   
     scaffoldBackgroundColor: AppColors.dark,
 
-    // ==========================================================
-    // AppBar
+   
     
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.darkBlack,
@@ -368,8 +359,7 @@ secondaryContainer: AppColors.darkGray,
       ),
     ),
 
-    // ==========================================================
-    // Text
+   
     
     textTheme: TextTheme(
       displayLarge: AppTextStyles.displayLarge.copyWith(
@@ -415,10 +405,59 @@ secondaryContainer: AppColors.darkGray,
       bodySmall: AppTextStyles.bodySmall.copyWith(
         color: AppColors.secondaryGray,
       ),
+
+      labelLarge: AppTextStyles.labelLarge.copyWith(
+        color: AppColors.white,
+      ),
+      labelMedium: AppTextStyles.labelMedium.copyWith(
+        color: AppColors.white,
+      ),
+      labelSmall: AppTextStyles.labelSmall.copyWith(
+        color: AppColors.secondaryGray,
+      ),
     ),
 
-    // ==========================================================
-    // Input Fields
+    
+   
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.primaryRed,
+        foregroundColor: AppColors.white,
+
+        minimumSize: const Size(
+          double.infinity,
+          AppSizes.buttonHeight,
+        ),
+
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            AppSizes.radiusM,
+          ),
+        ),
+
+        elevation: 0,
+
+        textStyle: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+
+   
+    
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.transparent,
+
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          color: AppColors.white,
+        ),
+      ),
+    ),
+
+   
    
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -432,6 +471,9 @@ secondaryContainer: AppColors.darkGray,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(
           AppSizes.radiusM,
+        ),
+        borderSide: const BorderSide(
+          color: AppColors.secondaryGray,
         ),
       ),
 
@@ -454,6 +496,25 @@ secondaryContainer: AppColors.darkGray,
         ),
       ),
 
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(
+          AppSizes.radiusM,
+        ),
+        borderSide: const BorderSide(
+          color: AppColors.error,
+        ),
+      ),
+
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(
+          AppSizes.radiusM,
+        ),
+        borderSide: const BorderSide(
+          color: AppColors.error,
+          width: 2,
+        ),
+      ),
+
       hintStyle: const TextStyle(
         color: AppColors.secondaryGray,
       ),
@@ -461,10 +522,12 @@ secondaryContainer: AppColors.darkGray,
       labelStyle: const TextStyle(
         color: AppColors.secondaryGray,
       ),
+
+      prefixIconColor: AppColors.secondaryGray,
+      suffixIconColor: AppColors.secondaryGray,
     ),
 
-    // ==========================================================
-    // Card
+    
     
     cardTheme: CardThemeData(
       color: AppColors.darkBlack,
@@ -473,30 +536,41 @@ secondaryContainer: AppColors.darkGray,
 
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          AppSizes.radiusM,
+          AppSizes.radiusS,
         ),
       ),
     ),
 
-    // ==========================================================
-    // Icon
+    
+    
+    dividerTheme: const DividerThemeData(
+      color: AppColors.secondaryGray,
+      thickness: 1,
+      space: 1,
+    ),
+
+   
     
     iconTheme: const IconThemeData(
       color: AppColors.white,
       size: AppSizes.iconM,
     ),
 
-    // ==========================================================
-    // Navigation Bar
+    
    
-    navigationBarTheme: const NavigationBarThemeData(
+    navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.darkBlack,
       indicatorColor: AppColors.primary,
       elevation: 3,
+      labelTextStyle: WidgetStateProperty.all(
+        const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+          color: AppColors.white,
+        ),
+      ),
     ),
 
-    // ==========================================================
-    // Bottom Navigation
    
     bottomNavigationBarTheme:
         const BottomNavigationBarThemeData(
@@ -504,10 +578,10 @@ secondaryContainer: AppColors.darkGray,
       selectedItemColor: AppColors.primaryRed,
       unselectedItemColor: AppColors.secondaryGray,
       elevation: 8,
+      type: BottomNavigationBarType.fixed,
     ),
 
-    // ==========================================================
-    // Tab Bar
+    
     
     tabBarTheme: const TabBarThemeData(
       labelColor: AppColors.primaryRed,
@@ -515,45 +589,55 @@ secondaryContainer: AppColors.darkGray,
       indicatorColor: AppColors.primaryRed,
     ),
 
-    // ==========================================================
-    // Dialog
+    
     
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.darkBlack,
+      elevation: 8,
 
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
           AppSizes.radiusL,
         ),
       ),
+
+      titleTextStyle: AppTextStyles.titleLarge.copyWith(
+        color: AppColors.white,
+      ),
+      contentTextStyle: AppTextStyles.bodyMedium.copyWith(
+        color: AppColors.secondaryGray,
+      ),
     ),
 
-    // ==========================================================
-    // Bottom Sheet
+    
     
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.darkBlack,
+      elevation: 8,
       showDragHandle: true,
     ),
 
-    // ==========================================================
-    // SnackBar
+    
     
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.black,
 
-      behavior: SnackBarBehavior.floating,
+      contentTextStyle: const TextStyle(
+        color: AppColors.white,
+        fontSize: 14,
+      ),
 
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
           AppSizes.radiusM,
         ),
       ),
+
+      behavior: SnackBarBehavior.floating,
     ),
 
 
-    // ==========================================================
-    // Drawer
+   
     
     drawerTheme: const DrawerThemeData(
       backgroundColor: AppColors.darkBlack,

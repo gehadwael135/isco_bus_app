@@ -37,7 +37,9 @@ class CustomGradientSwitch extends StatelessWidget {
                     colors: [AppColors.brightRed, AppColors.darkBlack],
                   )
                 : null,
-            color: value ? null : Colors.grey.shade300,
+            color: value
+                ? null
+                : Theme.of(context).colorScheme.surfaceContainer,
             borderRadius: BorderRadius.circular(trackHeight / 2),
           ),
           child: AnimatedAlign(

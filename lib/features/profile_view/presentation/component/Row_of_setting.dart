@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
-import 'package:isco_bus/core/theme/app_colors.dart';
 
 class RowOfSetting extends StatelessWidget {
   const RowOfSetting({
@@ -37,7 +36,7 @@ class RowOfSetting extends StatelessWidget {
                   width: boxSize,
                   height: boxSize,
                   decoration: BoxDecoration(
-                    color: AppColors.gray,
+                    color: Theme.of(context).colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Center(
@@ -65,7 +64,7 @@ class RowOfSetting extends StatelessWidget {
               Icon(
                 endicon ?? Icons.arrow_forward_ios,
                 size: (0.045.w).clamp(16.0, 22.0),
-                color: color ?? AppColors.black,
+                color: color ?? Theme.of(context).colorScheme.onSurface,
               ),
             ],
           ),

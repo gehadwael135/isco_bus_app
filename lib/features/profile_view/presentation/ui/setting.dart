@@ -229,7 +229,10 @@ class Setting extends StatelessWidget {
                     width: (0.12.w).clamp(40.0, 64.0),
                     height: (0.006.h).clamp(4.0, 7.0),
                     decoration: BoxDecoration(
-                      color: Colors.white70,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -240,7 +243,7 @@ class Setting extends StatelessWidget {
                   style: textTheme.bodyMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: (0.04.w).clamp(14.5, 18.0),
-                    color: Colors.black87,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 SizedBox(height: 0.015.h),
@@ -256,7 +259,7 @@ class Setting extends StatelessWidget {
                             content,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.black87,
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontSize: (0.034.w).clamp(12.0, 15.0),
                               height: 1.45,
                               fontWeight: FontWeight.w500,
@@ -307,7 +310,10 @@ class Setting extends StatelessWidget {
                           width: (0.15.w).clamp(48.0, 76.0),
                           height: (0.006.h).clamp(4.0, 7.0),
                           decoration: BoxDecoration(
-                            color: Colors.white70,
+                            color: Theme.of(context)
+                          .colorScheme
+                          .onSurface
+                          .withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -318,7 +324,7 @@ class Setting extends StatelessWidget {
                         style: textTheme.bodyMedium!.copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: (0.04.w).clamp(14.5, 18.0),
-                          color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       SizedBox(height: 0.025.h),
@@ -370,7 +376,7 @@ class Setting extends StatelessWidget {
         contentPadding: EdgeInsets.symmetric(horizontal: 0.02.w),
         leading: CircleAvatar(
           radius: avatarRadius,
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.surface,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -384,7 +390,7 @@ class Setting extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: Colors.black87,
+                              color: Theme.of(context).colorScheme.onSurface,
             fontSize: (0.034.w).clamp(12.0, 15.0),
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
           ),

@@ -14,7 +14,7 @@ class HelpCenterScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => SettingsCubit(),
       child: Scaffold(
-        backgroundColor: const Color(0xFFFAFAFA),
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -22,7 +22,7 @@ class HelpCenterScreen extends StatelessWidget {
           leading: IconButton(
             icon: Icon(
               Icons.arrow_back_ios_new,
-              color: Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               size: (0.05.w).clamp(18.0, 24.0),
             ),
             onPressed: () => Navigator.pop(context),
@@ -30,7 +30,7 @@ class HelpCenterScreen extends StatelessWidget {
           title: Text(
             'Help Center',
             style: textTheme.titleLarge!.copyWith(
-              color: Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               fontSize: (0.045.w).clamp(16.0, 21.0),
               fontWeight: FontWeight.bold,
             ),
@@ -55,41 +55,46 @@ class HelpCenterScreen extends StatelessWidget {
                           style: textTheme.titleMedium!.copyWith(
                             fontSize: (0.042.w).clamp(15.0, 18.0),
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                         SizedBox(height: 0.025.h),
                         SizedBox(
                           height: (0.065.h).clamp(44.0, 58.0),
                           child: TextField(
-                            cursorColor: Colors.black,
+                            cursorColor:
+                                Theme.of(context).colorScheme.onSurface,
                             style: TextStyle(
                               fontSize: (0.036.w).clamp(13.0, 16.0),
-                              color: Colors.black87,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor:
+                                  Theme.of(context).colorScheme.surface,
                               hintText: 'Search',
                               hintStyle: TextStyle(
-                                color: Colors.grey.shade400,
+                                color: Theme.of(context).colorScheme.outline,
                                 fontSize: (0.036.w).clamp(13.0, 16.0),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Colors.grey.shade200,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .outline
+                                      .withValues(alpha: 0.35),
                                 ),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Colors.black,
+                                borderSide: BorderSide(
+                                  color: Theme.of(context).colorScheme.onSurface,
                                 ),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               prefixIcon: Icon(
                                 Icons.search,
-                                color: Colors.grey.shade400,
+                                color: Theme.of(context).colorScheme.outline,
                                 size: (0.06.w).clamp(20.0, 28.0),
                               ),
                               contentPadding: EdgeInsets.symmetric(

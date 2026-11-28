@@ -76,7 +76,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         style: textTheme.displayLarge!.copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: (0.06.w).clamp(20.0, 26.0),
-                          color: AppColors.lightTextColor,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -105,7 +105,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           textAlign: TextAlign.center,
                           style: textTheme.bodyLarge!.copyWith(
                             fontWeight: FontWeight.w600,
-                            color: AppColors.lightTextColor,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                       ),

@@ -56,7 +56,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(
                       fontWeight: FontWeight.w600,
                       fontSize: 24,
-                      color: AppColors.lightTextColor,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
               ),
               SizedBox(height: 0.02.h),

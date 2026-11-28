@@ -272,7 +272,9 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                       radius: 0.08.w,
                                       backgroundColor: cubit.selected_1
                                           ? AppColors.primaryLightRed
-                                          : AppColors.lightGray,
+                                          : Theme.of(context)
+                                              .colorScheme
+                                              .surfaceContainerHighest,
                                       child: Image.asset(
                                         "assets/images/Oval.png",
                                         width: 0.09.w,
@@ -294,7 +296,9 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               AppColors.primary,
                                             ]
                                           : [
-                                              AppColors.black,
+                                              Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurface,
                                               AppColors.thirdGray,
                                             ],
                                     ),
@@ -312,7 +316,9 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                       radius: 0.08.w,
                                       backgroundColor: cubit.selected_2
                                           ? AppColors.primaryLightRed
-                                          : AppColors.lightGray,
+                                          : Theme.of(context)
+                                              .colorScheme
+                                              .surfaceContainerHighest,
                                       child: Image.asset(
                                         "assets/images/Oval (1).png",
                                         width: 0.09.w,
@@ -334,7 +340,9 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               AppColors.primary,
                                             ]
                                           : [
-                                              AppColors.black,
+                                              Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurface,
                                               AppColors.thirdGray,
                                             ],
                                     ),

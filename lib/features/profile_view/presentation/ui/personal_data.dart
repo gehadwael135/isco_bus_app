@@ -99,7 +99,8 @@ class _PersonalDataState extends State<PersonalData> {
                           onTap: () {},
                           child: CircleAvatar(
                             radius: badgeRadius,
-                            backgroundColor: AppColors.white,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.surface,
                             child: Icon(
                               Icons.camera_alt_rounded,
                               size: (badgeRadius * 1.35).clamp(15.0, 22.0),

@@ -142,8 +142,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                   children: [
                                     Container(
                                       padding: const EdgeInsets.all(4),
-                                      decoration: const BoxDecoration(
-                                        color: Colors.white,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).colorScheme.surface,
                                         shape: BoxShape.circle,
                                       ),
                                       child: CircleAvatar(

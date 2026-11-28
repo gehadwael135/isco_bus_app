@@ -19,6 +19,7 @@ class HelpCategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -28,10 +29,10 @@ class HelpCategoryCard extends StatelessWidget {
           vertical: 0.02.h,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: Colors.grey.shade200,
+            color: colorScheme.outline.withValues(alpha: 0.35),
             width: 1,
           ),
           boxShadow: [
@@ -61,7 +62,7 @@ class HelpCategoryCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: (0.042.w).clamp(15.0, 18.0),
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -74,7 +75,7 @@ class HelpCategoryCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: (0.035.w).clamp(12.5, 15.0),
-                color: Colors.grey.shade500,
+                color: colorScheme.outline,
                 height: 1.4,
               ),
             ),

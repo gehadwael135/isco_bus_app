@@ -25,7 +25,7 @@ class ProfileViewScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => SettingsCubit(),
       child: Scaffold(
-        backgroundColor: AppColors.lightGray,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
         body: BlocConsumer<SettingsCubit, SettingsState>(
           listener: (context, state) {},
           builder: (context, state) {
@@ -63,7 +63,8 @@ class ProfileViewScreen extends StatelessWidget {
                                 onTap: () {},
                                 child: CircleAvatar(
                                   radius: badgeRadius,
-                                  backgroundColor: AppColors.white,
+                                  backgroundColor:
+                                      Theme.of(context).colorScheme.surface,
                                   child: Icon(
                                     Icons.camera_alt_rounded,
                                     size: (badgeRadius * 1.35).clamp(15.0, 22.0),
@@ -162,9 +163,10 @@ class ProfileViewScreen extends StatelessWidget {
                                         ),
                                       ),
                                       
-                                     Spacer(flex: 2,),
+                                     Spacer(),
+                                     SizedBox(width: 0.05.w,),
                                       GrediantButton(
-                                        width: (0.24.w).clamp(84.0, 125.0),
+                                        width: (0.20.w).clamp(84.0, 125.0),
                                         height: (0.035.h).clamp(26.0, 36.0),
                                         borderRadius: 30,
                                         begin: Alignment.centerLeft,
@@ -177,7 +179,7 @@ class ProfileViewScreen extends StatelessWidget {
                                             maxLines: 1,
                                             style: textTheme.bodySmall!.copyWith(
                                               color: AppColors.white,
-                                              fontSize: (0.03.w).clamp(10.5, 13.0),
+                                              fontSize: (0.02.w).clamp(10.5, 13.0),
                                             ),
                                           ),
                                         ),
@@ -391,7 +393,10 @@ class ProfileViewScreen extends StatelessWidget {
                           width: (0.2.w).clamp(56.0, 90.0),
                           height: (0.006.h).clamp(4.0, 7.0),
                           decoration: BoxDecoration(
-                            color: Colors.white70,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -402,7 +407,7 @@ class ProfileViewScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                           fontSize: (0.042.w).clamp(15.0, 19.0),
-                          color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       SizedBox(height: 0.01.h),
@@ -410,7 +415,10 @@ class ProfileViewScreen extends StatelessWidget {
                         "We're really sorry to see you go. Are you sure you want to delete your account? Once you confirm, your data will be gone.",
                         style: TextStyle(
                           fontSize: (0.032.w).clamp(11.5, 14.0),
-                          color: Colors.black54,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.54),
                           height: 1.4,
                         ),
                       ),
@@ -504,7 +512,9 @@ class ProfileViewScreen extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: selected ? Colors.red.shade700 : Colors.black87,
+            color: selected
+                ? AppColors.primaryLightRed
+                : Theme.of(context).colorScheme.onSurface,
             fontSize: (0.034.w).clamp(12.0, 15.0),
             fontWeight: selected ? FontWeight.bold : FontWeight.normal,
           ),
@@ -513,7 +523,7 @@ class ProfileViewScreen extends StatelessWidget {
             ? const Icon(Icons.check_circle, color: Colors.red, size: 20)
             : Icon(
                 Icons.circle_outlined,
-                color: Colors.grey.shade400,
+                color: Theme.of(context).colorScheme.outline,
                 size: 20,
               ),
         onTap: () => cubit.selectDeleteReason(reason),
@@ -549,10 +559,10 @@ class ProfileViewScreen extends StatelessWidget {
                       alignment: Alignment.topRight,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(dialogContext),
-                        child: const Icon(
+                        child: Icon(
                           Icons.close,
                           size: 20,
-                          color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -561,7 +571,7 @@ class ProfileViewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: (0.045.w).clamp(16.0, 20.0),
                         fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     SizedBox(height: 0.012.h),
@@ -570,7 +580,10 @@ class ProfileViewScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: (0.034.w).clamp(12.0, 15.0),
-                        color: Colors.black54,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.54),
                       ),
                     ),
                     SizedBox(height: 0.03.h),
@@ -589,7 +602,7 @@ class ProfileViewScreen extends StatelessWidget {
                                     child: Text(
                                       "Back",
                                       style: TextStyle(
-                                        color: Colors.black87,
+                                        color: Theme.of(context).colorScheme.onSurface,
                                         fontWeight: FontWeight.bold,
                                         fontSize: (0.036.w).clamp(13.0, 16.0),
                                       ),
@@ -663,10 +676,10 @@ class ProfileViewScreen extends StatelessWidget {
                       alignment: Alignment.topRight,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(dialogContext),
-                        child: const Icon(
+                        child: Icon(
                           Icons.close,
                           size: 20,
-                          color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -675,7 +688,7 @@ class ProfileViewScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: (0.045.w).clamp(16.0, 20.0),
                         fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     SizedBox(height: 0.012.h),
@@ -684,7 +697,10 @@ class ProfileViewScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: (0.034.w).clamp(12.0, 15.0),
-                        color: Colors.black54,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.54),
                       ),
                     ),
                     SizedBox(height: 0.03.h),
@@ -703,7 +719,7 @@ class ProfileViewScreen extends StatelessWidget {
                                     child: Text(
                                       "Cancel",
                                       style: TextStyle(
-                                        color: Colors.black87,
+                                        color: Theme.of(context).colorScheme.onSurface,
                                         fontWeight: FontWeight.bold,
                                         fontSize: (0.036.w).clamp(13.0, 16.0),
                                       ),

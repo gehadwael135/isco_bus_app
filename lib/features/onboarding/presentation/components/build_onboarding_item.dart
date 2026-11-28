@@ -134,9 +134,9 @@ Widget buildOnboardingItem(
                 controller: pageController,
                 count: onboardingData.length,
                 effect: ExpandingDotsEffect(
-                  dotColor: Colors.blueGrey[55] ?? Colors.grey.shade300,
+                  dotColor: Theme.of(context).colorScheme.surfaceContainer,
                   activeDotColor: index == onboardingData.length - 1
-                      ? AppColors.black
+                      ? Theme.of(context).colorScheme.onSurface
                       : item.color,
                   dotHeight: (0.012.h).clamp(8.0, 11.0),
                   expansionFactor: 4,
