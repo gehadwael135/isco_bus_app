@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 
 class RideHistoryCard extends StatelessWidget {
@@ -9,6 +10,7 @@ class RideHistoryCard extends StatelessWidget {
   final Color statusColor;
   final String busImage;
   final VoidCallback? onTap;
+  final bool isToday;
 
   const RideHistoryCard({
     super.key,
@@ -19,6 +21,7 @@ class RideHistoryCard extends StatelessWidget {
     required this.statusColor,
     required this.busImage,
     this.onTap,
+    this.isToday = false,
   });
 
   @override
@@ -55,9 +58,9 @@ class RideHistoryCard extends StatelessWidget {
                 Flexible(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      'Ride ID: $rideId',
+                      context.l10n.rideIdValue(rideId),
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: (0.032.w).clamp(11.5, 14.0),
@@ -137,7 +140,7 @@ class RideHistoryCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: (0.032.w).clamp(11.5, 14.0),
                           fontWeight: FontWeight.w500,
-                          color: date.toLowerCase() == 'today'
+                          color: isToday
                               ? Colors.red
                               : colorScheme.outline,
                         ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/features/bottom_navigation/presentation/ui_screen/bottom_navigation_view.dart';
@@ -49,6 +50,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
           listener: (context, state) {},
           builder: (context, state) {
             var cubit = context.read<CompleteRegisterCubit>();
+            final l10n = context.l10n;
             return Form(
               key: _formKey,
               child: SingleChildScrollView(
@@ -73,10 +75,10 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Align(
-                                alignment: Alignment.centerLeft,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Padding(
-                                  padding: EdgeInsets.only(
-                                    left: 0.03.w,
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: 0.03.w,
                                     top: 0.01.h,
                                   ),
                                   child: IconButton(
@@ -92,7 +94,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.05.w),
                                 child: GradientText(
-                                  'Complete Registration',
+                                  l10n.completeRegistration,
                                   textAlign: TextAlign.center,
                                   style:
                                       Theme.of(context).textTheme.headlineLarge,
@@ -110,7 +112,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.08.w),
                                 child: Text(
-                                  "Make sure that all Information on the previous page is correct",
+                                  l10n.completeRegistrationHint,
                                   textAlign: TextAlign.center,
                                   style:
                                       Theme.of(context).textTheme.labelMedium,
@@ -118,15 +120,15 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                               ),
                               SizedBox(height: 0.03.h),
                               DropdownWidget(
-                                text: "University",
-                                hint: "Enter University",
+                                text: l10n.university,
+                                hint: l10n.enterUniversity,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Please select a university";
+                                    return l10n.pleaseSelectUniversity;
                                   }
                                   return null;
                                 },
-                                dropdownItems: cubit.universities,
+                                dropdownItems: l10n.universityItems,
                                 valueListenable: selectedUniversity,
                                 onChanged: (value) {
                                   selectedUniversity.value = value;
@@ -137,15 +139,15 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                               ),
                               SizedBox(height: 0.015.h),
                               DropdownWidget(
-                                text: "Faculty",
-                                hint: "Enter Faculty of specific Education",
+                                text: l10n.faculty,
+                                hint: l10n.enterFaculty,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Please select a Faculty";
+                                    return l10n.pleaseSelectFaculty;
                                   }
                                   return null;
                                 },
-                                dropdownItems: cubit.faculties,
+                                dropdownItems: l10n.facultyItems,
                                 valueListenable: selectedFaculty,
                                 onChanged: (value) {
                                   selectedFaculty.value = value;
@@ -162,13 +164,13 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                     SizedBox(height: 0.015.h),
                     if (widget.accountType == "Doctor University") ...[
                       DropdownWidget(
-                        text: "Academic Year",
-                        hint: "Enter Academic Year",
-                        dropdownItems: cubit.academicYears,
+                        text: l10n.academicYear,
+                        hint: l10n.enterAcademicYear,
+                        dropdownItems: l10n.academicYearItems,
                         valueListenable: selectedAcademicYear,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return "Please select a Academic Year";
+                            return l10n.pleaseSelectAcademicYear;
                           }
                           return null;
                         },
@@ -186,13 +188,13 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                       children: [
                         Expanded(
                           child: DropdownWidget(
-                            text: "City",
-                            hint: "Enter City",
-                            dropdownItems: cubit.cities,
+                            text: l10n.city,
+                            hint: l10n.enterCity,
+                            dropdownItems: l10n.cityItems,
                             valueListenable: selectedCitiy,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Please select a City";
+                                return l10n.pleaseSelectCity;
                               }
                               return null;
                             },
@@ -207,13 +209,13 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                         ),
                         Expanded(
                           child: DropdownWidget(
-                            text: "Line",
-                            hint: "Enter Line",
-                            dropdownItems: cubit.lines,
+                            text: l10n.line,
+                            hint: l10n.enterLine,
+                            dropdownItems: l10n.lineItems(),
                             valueListenable: selectedLine,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return "Please select a Line";
+                                return l10n.pleaseSelectLine;
                               }
                               return null;
                             },
@@ -230,13 +232,13 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                     ),
                     SizedBox(height: 0.015.h),
                     DropdownWidget(
-                      text: "Street",
-                      hint: "Enter Street or Route",
-                      dropdownItems: cubit.streets,
+                      text: l10n.street,
+                      hint: l10n.enterStreet,
+                      dropdownItems: l10n.streetItems,
                       valueListenable: selectedStreet,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Please select a Street";
+                          return l10n.pleaseSelectStreet;
                         }
                         return null;
                       },
@@ -254,7 +256,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
-                            "Gender",
+                            l10n.gender,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           SizedBox(height: 0.02.h),
@@ -282,7 +284,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                     ),
                                     SizedBox(height: 0.01.h),
                                     GradientText(
-                                      'Male',
+                                      l10n.male,
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context)
                                           .textTheme
@@ -326,7 +328,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                     ),
                                     SizedBox(height: 0.01.h),
                                     GradientText(
-                                      'Female',
+                                      l10n.female,
                                       textAlign: TextAlign.center,
                                       style: Theme.of(context)
                                           .textTheme

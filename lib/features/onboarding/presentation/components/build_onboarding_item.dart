@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
+import 'package:isco_bus/core/localization/cubit/locale_cubit.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/features/login_or_register/presentation/ui_screen/login_or_register_screen.dart';
@@ -11,9 +14,11 @@ Widget buildOnboardingItem(
   BuildContext context,
   int index,
   PageController pageController,
+  List<OnboardingModel> slides,
 ) {
-  final item = onboardingData[index];
+  final item = slides[index];
   final textTheme = Theme.of(context).textTheme;
+  final l10n = context.l10n;
 
   return SafeArea(
     child: Center(
@@ -24,11 +29,11 @@ Widget buildOnboardingItem(
           child: Column(
             children: [
               SizedBox(height: 0.015.h),
-              Row(
+            Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   index == 0
-                      ? const SizedBox(width: 60)
+                      ? buildLanguageSwitcher(context, textTheme)
                       : CustomTextbutton(
                           onPressed: () {
                             pageController.previousPage(
@@ -36,7 +41,7 @@ Widget buildOnboardingItem(
                               curve: Curves.fastLinearToSlowEaseIn,
                             );
                           },
-                          text: "Previous",
+                          text: l10n.previous,
                         ),
                   CustomTextbutton(
                     onPressed: () {
@@ -47,7 +52,7 @@ Widget buildOnboardingItem(
                         ),
                       );
                     },
-                    text: "Skip",
+                    text: l10n.skip,
                   ),
                 ],
               ),
@@ -132,10 +137,10 @@ Widget buildOnboardingItem(
               SizedBox(height: 0.02.h),
               SmoothPageIndicator(
                 controller: pageController,
-                count: onboardingData.length,
+                count: slides.length,
                 effect: ExpandingDotsEffect(
                   dotColor: Theme.of(context).colorScheme.surfaceContainer,
-                  activeDotColor: index == onboardingData.length - 1
+                  activeDotColor: index == slides.length - 1
                       ? Theme.of(context).colorScheme.onSurface
                       : item.color,
                   dotHeight: (0.012.h).clamp(8.0, 11.0),
@@ -150,7 +155,7 @@ Widget buildOnboardingItem(
                 height: (0.062.h).clamp(44.0, 56.0),
                 child: CustomButton(
                   onPressed: () {
-                    if (index == onboardingData.length - 1) {
+                    if (index == slides.length - 1) {
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
@@ -164,11 +169,11 @@ Widget buildOnboardingItem(
                       );
                     }
                   },
-                  color: onboardingData[index].color,
+                  color: slides[index].color,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      index == 0 ? "Get Started" : "Next",
+                      index == 0 ? l10n.getStarted : l10n.next,
                       style: textTheme.bodyMedium!.copyWith(
                         color: AppColors.white,
                         fontWeight: FontWeight.w600,
@@ -181,6 +186,54 @@ Widget buildOnboardingItem(
             ],
           ),
         ),
+      ),
+    ),
+  ); 
+  
+}
+Widget buildLanguageSwitcher(BuildContext context, TextTheme textTheme) {
+  final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
+  return InkWell(
+    borderRadius: BorderRadius.circular(20),
+    onTap: () {
+      final cubit = context.read<LocaleCubit>();
+      if (isArabic) {
+        cubit.setEnglish();
+      } else {
+        cubit.setArabic();
+      }
+    },
+    child: Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: (0.025.w).clamp(8.0, 12.0),
+        vertical: (0.006.h).clamp(4.0, 8.0),
+      ),
+       decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.language,
+            size: (0.049.w).clamp(16.0, 20.0),
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+          SizedBox(width: (0.012.w).clamp(4.0, 8.0)),
+          Text(
+            isArabic ? 'AR': 'EN',
+            style: textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              fontSize: (0.032.w).clamp(11.5, 14.0),
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
+        ],
       ),
     ),
   );

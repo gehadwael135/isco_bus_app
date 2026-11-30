@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
@@ -13,6 +14,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return Scaffold(
       body: SafeArea(
@@ -26,7 +28,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: GradientText(
-                  'Discover Your \nDream Trips here',
+                  l10n.discoverDreamTrips,
                   textAlign: TextAlign.center,
                   style: textTheme.displayLarge,
                   gradientType: GradientType.linear,
@@ -45,7 +47,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  "Where Journeys Begin, Adventures Unfold, and \nMemories Last Forever.",
+                  l10n.journeysTagline,
                   style: textTheme.bodyMedium!.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
@@ -88,7 +90,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                "Login",
+                                l10n.login,
                                 style: textTheme.titleLarge!.copyWith(
                                   color: AppColors.white,
                                   fontWeight: FontWeight.bold,
@@ -114,7 +116,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                "Register",
+                                l10n.register,
                                 style: textTheme.titleLarge!.copyWith(
                                   color: AppColors.white,
                                   fontWeight: FontWeight.bold,

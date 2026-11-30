@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
 
@@ -17,6 +18,7 @@ class HomeScreen extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final theme = Theme.of(context);
+            final l10n = context.l10n;
             final w = constraints.maxWidth;
             final h = constraints.maxHeight;
             final compact = h < 700;
@@ -44,9 +46,9 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(height: compact ? 8 : 14),
                             FittedBox(
                               fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: Text(
-                                "isco with you on\nuniversity journey!",
+                                l10n.homeHeadline,
                                 style: theme.textTheme.displayMedium!.copyWith(
                                   fontSize: compact ? 22 : null,
                                 ),
@@ -54,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                             SizedBox(height: compact ? 2 : 4),
                             Text(
-                              "Are you going today?",
+                              l10n.areYouGoingToday,
                               style: theme.textTheme.titleMedium!.copyWith(
                                 fontSize: compact ? 14 : null,
                               ),
@@ -109,9 +111,9 @@ class HomeScreen extends StatelessWidget {
                                 Flexible(
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
-                                    alignment: Alignment.centerLeft,
+                                    alignment: AlignmentDirectional.centerStart,
                                     child: Text(
-                                      "No Subscribe",
+                                      l10n.noSubscribe,
                                       maxLines: 1,
                                       style: theme.textTheme.titleMedium!
                                           .copyWith(
@@ -136,7 +138,7 @@ class HomeScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      "Subscribe Null",
+                                      l10n.subscribeNull,
                                       maxLines: 1,
                                       softWrap: false,
                                       style: theme.textTheme.titleMedium!
@@ -180,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                                 child: buildActionButton(
                                   context,
                                   "assets/images/location-location-pin-location-icon-transparent-free-png 1.png",
-                                  "Drive Map",
+                                  l10n.driveMap,
                                   compact,
                                 ),
                               ),
@@ -189,7 +191,7 @@ class HomeScreen extends StatelessWidget {
                                 child: buildActionButton(
                                   context,
                                   "assets/images/opop 1.png",
-                                  "My QR Code",
+                                  l10n.myQrCode,
                                   compact,
                                 ),
                               ),
@@ -211,7 +213,7 @@ class HomeScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      "SUBSCRIBE NOW",
+                                      l10n.subscribeNow,
                                       maxLines: 1,
                                       style: theme.textTheme.titleMedium!
                                           .copyWith(
@@ -330,7 +332,7 @@ class HomeScreen extends StatelessWidget {
         Expanded(
           child: Column(
             children: [
-              buildPlaceRow(context, "Pickup", "Zagazig", compact),
+              buildPlaceRow(context, context.l10n.pickup, "Zagazig", compact),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: compact ? 3 : 7),
                 child: Row(
@@ -353,7 +355,7 @@ class HomeScreen extends StatelessWidget {
               ),
               buildPlaceRow(
                 context,
-                "Destination",
+                context.l10n.destination,
                 "Zagazig National University",
                 compact,
               ),

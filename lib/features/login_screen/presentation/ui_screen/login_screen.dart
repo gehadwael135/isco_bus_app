@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/custom_text_field.dart';
@@ -41,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
           listener: (context, state) {},
           builder: (context, state) {
             var cubit = context.read<LoginCubit>();
+            final l10n = context.l10n;
             return Form(
               key: _formKey,
               child: SingleChildScrollView(
@@ -70,12 +72,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             children: [
                               
                               Padding(
-                                padding: EdgeInsets.only(
+                                padding: EdgeInsetsDirectional.only(
                                   top: 0.015.h,
-                                  left: 0.03.w,
+                                  start: 0.03.w,
                                 ),
                                 child: Align(
-                                  alignment: Alignment.centerLeft,
+                                  alignment: AlignmentDirectional.centerStart,
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.pop(context);
@@ -94,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: GradientText(
-                                    'Login here',
+                                    l10n.loginHere,
                                     textAlign: TextAlign.center,
                                     style: textTheme.displayLarge,
                                     gradientType: GradientType.linear,
@@ -117,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    "Welcome back you’ve \nbeen missed!",
+                                    l10n.welcomeBack,
                                     textAlign: TextAlign.center,
                                     style: textTheme.displayLarge!.copyWith(
                                       fontWeight: FontWeight.w600,
@@ -132,11 +134,11 @@ class _LoginScreenState extends State<LoginScreen> {
                              
                               CustomTextField(
                                 hintText:
-                                    "Enter Email, Username or Phone Number",
+                                    l10n.enterEmailUsernamePhone,
                                 controller: emailController,
                                 validator: (value) {
                                   if (value == null || value.trim().isEmpty) {
-                                    return "Please enter your email, username or phone number";
+                                    return l10n.pleaseEnterEmailUsernamePhone;
                                   }
 
                                   final input = value.trim();
@@ -159,7 +161,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     return null;
                                   }
 
-                                  return "Enter a valid email, username or phone number";
+                                  return l10n.enterValidEmailUsernamePhone;
                                 },
                               ),
 
@@ -167,15 +169,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             
                               CustomTextField(
-                                hintText: 'Enter Your Password',
+                                hintText: l10n.enterYourPassword,
                                 keyboardType: TextInputType.visiblePassword,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return "Password is required";
+                                    return l10n.passwordRequired;
                                   }
 
                                   if (value.length != 8) {
-                                    return "Password must be 8 characters";
+                                    return l10n.passwordMustBe8;
                                   }
 
                                   return null;
@@ -199,7 +201,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.04.w),
                                 child: Align(
-                                  alignment: Alignment.centerRight,
+                                  alignment: AlignmentDirectional.centerEnd,
                                   child: TextButton(
                                     onPressed: () {
                                       Navigator.push(
@@ -211,7 +213,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       );
                                     },
                                     child: Text(
-                                      "Forgot your password?",
+                                      l10n.forgotPassword,
                                       style: textTheme.bodyLarge!.copyWith(
                                         color: AppColors.primaryLightRed,
                                         fontWeight: FontWeight.w700,
@@ -253,7 +255,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      "Sign in",
+                                      l10n.signIn,
                                       style: textTheme.titleLarge!.copyWith(
                                         color: AppColors.white,
                                         fontWeight: FontWeight.bold,
@@ -277,7 +279,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   );
                                 },
                                 child: Text(
-                                  "Create new account",
+                                  l10n.createNewAccount,
                                   style: textTheme.bodyLarge!.copyWith(
                                     color: AppColors.secondaryGray,
                                     fontWeight: FontWeight.w700,
@@ -288,7 +290,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               SizedBox(height: 0.025.h),
 
                               Text(
-                                "Or continue with",
+                                l10n.orContinueWith,
                                 style: textTheme.titleMedium!.copyWith(
                                   color: AppColors.primaryLightRed,
                                   fontWeight: FontWeight.w500,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
@@ -30,6 +31,7 @@ class ProfileViewScreen extends StatelessWidget {
           listener: (context, state) {},
           builder: (context, state) {
             final cubit = context.read<SettingsCubit>();
+            final l10n = context.l10n;
             return SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -41,7 +43,7 @@ class ProfileViewScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: 0.025.h),
                         Text(
-                          "Profile Settings",
+                          l10n.profileSettings,
                           style: textTheme.bodyLarge!.copyWith(
                             fontWeight: FontWeight.bold,
                             fontSize: (0.042.w).clamp(15.0, 19.0),
@@ -56,8 +58,8 @@ class ProfileViewScreen extends StatelessWidget {
                               backgroundImage:
                                   const AssetImage("assets/images/OIP.png"),
                             ),
-                            Positioned(
-                              right: 0,
+                            PositionedDirectional(
+                              end: 0,
                               bottom: 0,
                               child: GestureDetector(
                                 onTap: () {},
@@ -113,7 +115,7 @@ class ProfileViewScreen extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "My Ride",
+                                        l10n.myRide,
                                         style: textTheme.bodyLarge!.copyWith(
                                           fontWeight: FontWeight.bold,
                                           fontSize: (0.04.w).clamp(14.5, 18.0),
@@ -130,7 +132,7 @@ class ProfileViewScreen extends StatelessWidget {
                                           );
                                         },
                                         child: Text(
-                                          "See All",
+                                          l10n.seeAll,
                                           style: textTheme.bodyLarge!.copyWith(
                                             fontWeight: FontWeight.bold,
                                             fontSize: (0.038.w).clamp(13.5, 17.0),
@@ -143,7 +145,7 @@ class ProfileViewScreen extends StatelessWidget {
                                   Row(
                                     children: [
                                       Text(
-                                        "Ride ID",
+                                        l10n.rideId,
                                         style: textTheme.bodyMedium!.copyWith(
                                           fontWeight: FontWeight.bold,
                                           color: outlineColor,
@@ -164,7 +166,7 @@ class ProfileViewScreen extends StatelessWidget {
                                       ),
                                       
                                      Spacer(),
-                                     SizedBox(width: 0.05.w,),
+                                     SizedBox(width: 0.04.w,),
                                       GrediantButton(
                                         width: (0.20.w).clamp(84.0, 125.0),
                                         height: (0.035.h).clamp(26.0, 36.0),
@@ -175,7 +177,7 @@ class ProfileViewScreen extends StatelessWidget {
                                         child: FittedBox(
                                           fit: BoxFit.scaleDown,
                                           child: Text(
-                                            "In Complete",
+                                            l10n.inComplete,
                                             maxLines: 1,
                                             style: textTheme.bodySmall!.copyWith(
                                               color: AppColors.white,
@@ -254,7 +256,7 @@ class ProfileViewScreen extends StatelessWidget {
                                 vertical: 0.01.h,
                               ),
                               child: Text(
-                                "Profile",
+                                l10n.profile,
                                 style: textTheme.bodySmall!.copyWith(
                                   color: outlineColor,
                                   fontWeight: FontWeight.w500,
@@ -264,7 +266,7 @@ class ProfileViewScreen extends StatelessWidget {
                             ),
                             RowOfSetting(
                               icon: Icons.person_pin_circle_outlined,
-                              text: "Personal Data",
+                              text: l10n.personalData,
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -277,7 +279,7 @@ class ProfileViewScreen extends StatelessWidget {
                             SizedBox(height: 0.01.h),
                             RowOfSetting(
                               icon: Icons.person_outline,
-                              text: "Revew Account",
+                              text: l10n.revewAccount,
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -290,7 +292,7 @@ class ProfileViewScreen extends StatelessWidget {
                             SizedBox(height: 0.01.h),
                             RowOfSetting(
                               icon: Icons.settings_outlined,
-                              text: "Settings",
+                              text: l10n.settings,
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -312,7 +314,7 @@ class ProfileViewScreen extends StatelessWidget {
                                 vertical: 0.01.h,
                               ),
                               child: Text(
-                                "Support",
+                                l10n.support,
                                 style: textTheme.bodySmall!.copyWith(
                                   color: outlineColor,
                                   fontWeight: FontWeight.w500,
@@ -322,7 +324,7 @@ class ProfileViewScreen extends StatelessWidget {
                             ),
                             RowOfSetting(
                               icon: Icons.help_center_outlined,
-                              text: "Help Center",
+                              text: l10n.helpCenter,
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -336,7 +338,7 @@ class ProfileViewScreen extends StatelessWidget {
                             SizedBox(height: 0.01.h),
                             RowOfSetting(
                               icon: Icons.delete_outline,
-                              text: "Account Delete",
+                              text: l10n.accountDelete,
                               onTap: () {
                                 showDeleteAccountSheet(context, cubit);
                               },
@@ -344,7 +346,7 @@ class ProfileViewScreen extends StatelessWidget {
                             SizedBox(height: 0.01.h),
                             RowOfSetting(
                               icon: Icons.power_settings_new_outlined,
-                              text: "Logout",
+                              text: l10n.logout,
                               endicon: Icons.logout,
                               color: AppColors.brightRed,
                               onTap: () {
@@ -403,7 +405,7 @@ class ProfileViewScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 0.025.h),
                       Text(
-                        "Delete Account",
+                        context.l10n.deleteAccount,
                         style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                           fontSize: (0.042.w).clamp(15.0, 19.0),
@@ -412,7 +414,7 @@ class ProfileViewScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 0.01.h),
                       Text(
-                        "We're really sorry to see you go. Are you sure you want to delete your account? Once you confirm, your data will be gone.",
+                        context.l10n.deleteAccountMessage,
                         style: TextStyle(
                           fontSize: (0.032.w).clamp(11.5, 14.0),
                           color: Theme.of(context)
@@ -430,34 +432,38 @@ class ProfileViewScreen extends StatelessWidget {
                             deleteReasonTile(
                               context,
                               cubit,
-                              "I am no longer using my account",
+                              context.l10n.deleteReasonUnused,
                             ),
                             SizedBox(height: 0.012.h),
                             deleteReasonTile(
                               context,
                               cubit,
-                              "The service is too expensive",
+                              context.l10n.deleteReasonExpensive,
                             ),
                             SizedBox(height: 0.012.h),
                             deleteReasonTile(
                               context,
                               cubit,
-                              "I want to change my phone number",
+                              context.l10n.deleteReasonPhone,
                             ),
                             SizedBox(height: 0.012.h),
                             deleteReasonTile(
                               context,
                               cubit,
-                              "I don't understand how to use",
+                              context.l10n.deleteReasonConfused,
                             ),
                             SizedBox(height: 0.012.h),
                             deleteReasonTile(
                               context,
                               cubit,
-                              "Glide is not available in my city",
+                              context.l10n.deleteReasonCity,
                             ),
                             SizedBox(height: 0.012.h),
-                            deleteReasonTile(context, cubit, "Other"),
+                            deleteReasonTile(
+                              context,
+                              cubit,
+                              context.l10n.other,
+                            ),
                           ],
                         ),
                       ),
@@ -475,7 +481,7 @@ class ProfileViewScreen extends StatelessWidget {
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            "Delete",
+                            context.l10n.delete,
                             style: Theme.of(context).textTheme.titleMedium!
                                 .copyWith(
                                   color: AppColors.white,
@@ -556,7 +562,7 @@ class ProfileViewScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topEnd,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(dialogContext),
                         child: Icon(
@@ -567,7 +573,7 @@ class ProfileViewScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "Are You Sure",
+                      context.l10n.areYouSure,
                       style: TextStyle(
                         fontSize: (0.045.w).clamp(16.0, 20.0),
                         fontWeight: FontWeight.bold,
@@ -576,7 +582,7 @@ class ProfileViewScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 0.012.h),
                     Text(
-                      "Are You Sure Delete Account ?",
+                      context.l10n.areYouSureDeleteAccount,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: (0.034.w).clamp(12.0, 15.0),
@@ -600,7 +606,7 @@ class ProfileViewScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      "Back",
+                                      context.l10n.back,
                                       style: TextStyle(
                                         color: Theme.of(context).colorScheme.onSurface,
                                         fontWeight: FontWeight.bold,
@@ -626,7 +632,7 @@ class ProfileViewScreen extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                "Yes",
+                                context.l10n.yes,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
@@ -673,7 +679,7 @@ class ProfileViewScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topEnd,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(dialogContext),
                         child: Icon(
@@ -684,7 +690,7 @@ class ProfileViewScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "Sign Out",
+                      context.l10n.signOut,
                       style: TextStyle(
                         fontSize: (0.045.w).clamp(16.0, 20.0),
                         fontWeight: FontWeight.bold,
@@ -693,7 +699,7 @@ class ProfileViewScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 0.012.h),
                     Text(
-                      "Do you want to log out ?",
+                      context.l10n.wantToLogOut,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: (0.034.w).clamp(12.0, 15.0),
@@ -717,7 +723,7 @@ class ProfileViewScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      "Cancel",
+                                      context.l10n.cancel,
                                       style: TextStyle(
                                         color: Theme.of(context).colorScheme.onSurface,
                                         fontWeight: FontWeight.bold,
@@ -743,7 +749,7 @@ class ProfileViewScreen extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                "Log Out",
+                                context.l10n.logOut,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,

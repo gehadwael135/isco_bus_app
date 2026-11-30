@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/custom_text_field.dart';
@@ -42,6 +43,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return Scaffold(
       body: SafeArea(
@@ -54,9 +56,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 children: [
                   SizedBox(height: 0.02.h),
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Padding(
-                      padding: EdgeInsets.only(left: 0.03.w),
+                      padding: EdgeInsetsDirectional.only(start: 0.03.w),
                       child: IconButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -71,7 +73,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        "OTP Verification",
+                        l10n.otpVerification,
                         textAlign: TextAlign.center,
                         style: textTheme.displayLarge!.copyWith(
                           fontWeight: FontWeight.w600,
@@ -85,7 +87,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 0.06.w),
                     child: Text(
-                      "Please check your email www.iscobus@gmail.com\n to see the verification code",
+                      l10n.otpCheckEmail('www.iscobus@gmail.com'),
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w400,
@@ -101,7 +103,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 0.05.w),
                         child: Text(
-                          "OTP Code",
+                          l10n.otpCode,
                           textAlign: TextAlign.center,
                           style: textTheme.bodyLarge!.copyWith(
                             fontWeight: FontWeight.w600,
@@ -135,7 +137,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        "Verify",
+                        l10n.verify,
                         style: textTheme.titleMedium!.copyWith(
                           color: AppColors.white,
                         ),
@@ -154,7 +156,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                "Resend code to",
+                                l10n.resendCodeTo,
                                 textAlign: TextAlign.center,
                                 style: textTheme.bodyMedium!.copyWith(
                                   fontWeight: FontWeight.w400,

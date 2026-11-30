@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/custom_text_field.dart';
@@ -49,6 +50,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           listener: (context, state) {},
           builder: (context, state) {
             var cubit = context.read<CreateAccountCubit>();
+            final l10n = context.l10n;
             return Form(
               key: _formKey,
               child: SingleChildScrollView(
@@ -73,10 +75,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Align(
-                                alignment: Alignment.centerLeft,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Padding(
-                                  padding: EdgeInsets.only(
-                                    left: 0.03.w,
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: 0.03.w,
                                     top: 0.01.h,
                                   ),
                                   child: IconButton(
@@ -92,7 +94,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.05.w),
                                 child: GradientText(
-                                  'Create Account',
+                                  l10n.createAccount,
                                   textAlign: TextAlign.center,
                                   style:
                                       Theme.of(context).textTheme.displayMedium,
@@ -115,11 +117,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                     style:
                                         Theme.of(context).textTheme.labelMedium,
                                     children: [
-                                      const TextSpan(
-                                        text: 'You are now the reason for a ',
+                                      TextSpan(
+                                        text: l10n.createAccountSubtitlePrefix,
                                       ),
                                       TextSpan(
-                                        text: widget.accountType.trim(),
+                                        text: l10n.accountTypeLabel(
+                                          widget.accountType.trim(),
+                                        ),
                                         style: Theme.of(context)
                                             .textTheme
                                             .labelMedium!
@@ -127,9 +131,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                               color: AppColors.brightRed,
                                             ),
                                       ),
-                                      const TextSpan(
-                                        text:
-                                            ' account\n on the iscobus application ',
+                                      TextSpan(
+                                        text: l10n.createAccountSubtitleSuffix,
                                       ),
                                     ],
                                   ),
@@ -181,23 +184,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               SizedBox(height: 0.025.h),
                               CustomTextField(
                                 horizontal: 0.08.w,
-                                hintText: "User Name",
+                                hintText: l10n.userName,
                                 controller: userNameController,
                                 keyboardType: TextInputType.name,
                               ),
                               SizedBox(height: 0.02.h),
                               CustomTextField(
                                 horizontal: 0.08.w,
-                                hintText: 'Email',
+                                hintText: l10n.email,
                                 validator: (value) {
                                   if (value == null || value.trim().isEmpty) {
-                                    return "Email is required";
+                                    return l10n.emailRequired;
                                   }
                                   final emailRegex = RegExp(
                                     r'^[\w\.-]+@[\w\.-]+\.\w+$',
                                   );
                                   if (!emailRegex.hasMatch(value.trim())) {
-                                    return "Enter a valid email";
+                                    return l10n.enterValidEmail;
                                   }
                                   return null;
                                 },
@@ -212,15 +215,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     SizedBox(height: 0.02.h),
                     CustomTextField(
                       horizontal: 0.08.w,
-                      hintText: 'Phone Number',
+                      hintText: l10n.phoneNumber,
                       controller: phoneNumberController,
                       keyboardType: TextInputType.phone,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return "Phone number is required";
+                          return l10n.phoneRequired;
                         }
                         if (value.length < 11) {
-                          return "Enter a valid phone number";
+                          return l10n.enterValidPhone;
                         }
                         return null;
                       },
@@ -228,15 +231,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     SizedBox(height: 0.02.h),
                     CustomTextField(
                       horizontal: 0.08.w,
-                      hintText: 'Password',
+                      hintText: l10n.password,
                       controller: passwordController,
                       keyboardType: TextInputType.visiblePassword,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Password is required";
+                          return l10n.passwordRequired;
                         }
                         if (value.length != 8) {
-                          return "Password must be 8 characters";
+                          return l10n.passwordMustBe8;
                         }
                         return null;
                       },
@@ -253,15 +256,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     SizedBox(height: 0.02.h),
                     CustomTextField(
                       horizontal: 0.08.w,
-                      hintText: 'Confirm Password',
+                      hintText: l10n.confirmPassword,
                       controller: confirmPasswordController,
                       keyboardType: TextInputType.visiblePassword,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Confirm password is required";
+                          return l10n.confirmPasswordRequired;
                         }
                         if (value != passwordController.text) {
-                          return "Passwords do not match";
+                          return l10n.passwordsDoNotMatch;
                         }
                         return null;
                       },
@@ -324,7 +327,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         }
                       },
                       child: Text(
-                        "Next",
+                        l10n.next,
                         style: Theme.of(context).textTheme.titleLarge!.copyWith(
                               color: AppColors.white,
                               fontWeight: FontWeight.bold,
@@ -342,7 +345,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         );
                       },
                       child: Text(
-                        "Already have an account",
+                        l10n.alreadyHaveAccount,
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                               color: AppColors.secondaryGray,
                               fontWeight: FontWeight.w700,
@@ -351,7 +354,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
                     SizedBox(height: 0.005.h),
                     Text(
-                      "Or continue with",
+                      l10n.orContinueWith,
                       style: Theme.of(context).textTheme.titleSmall!.copyWith(
                             color: AppColors.primaryLightRed,
                             fontWeight: FontWeight.w500,

@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 
 part 'settings_state.dart';
 
@@ -9,7 +9,6 @@ class SettingsCubit extends Cubit<SettingsState> {
 
   bool pushNotification = false;
   bool location = true;
-  String selectedLanguage = 'English (US)';
 
   void togglePushNotification(bool value) {
     pushNotification = value;
@@ -21,49 +20,44 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(SettingsLocation());
   }
 
-  void changeLanguage(String lang) {
-    selectedLanguage = lang;
-    emit(SettingsLanguage());
-  }
-
-  final List<Map<String, dynamic>> helpCategories = [
-    {
-      'icon': Icons.grid_view_rounded,
-      'color': Colors.blue,
-      'title': 'General',
-      'subtitle': 'Basic question about Restate',
-      'onTap': () {
-        print("General");
-      },
-    },
-    {
-      'icon': Icons.monetization_on_outlined,
-      'color': Colors.orange,
-      'title': 'Packages',
-      'subtitle': 'All you need to know about selling your home to Restate',
-      'onTap': () {
-        print("Packages");
-      },
-    },
-    {
-      'icon': Icons.account_balance_wallet_outlined,
-      'color': Colors.redAccent,
-      'title': 'Wallet',
-      'subtitle': 'Everything you need to know about buying with Restate',
-      'onTap': () {
-        print("wallet");
-      },
-    },
-    {
-      'icon': Icons.person_outline_rounded,
-      'color': Colors.lightBlue,
-      'title': 'Agents',
-      'subtitle': 'How buying agents and listing agents can work with Restate',
-      'onTap': () {
-        print("agents");
-      },
-    },
-  ];
+  List<Map<String, dynamic>> helpCategoriesFor(AppLocalizations l10n) => [
+        {
+          'icon': Icons.grid_view_rounded,
+          'color': Colors.blue,
+          'title': l10n.helpGeneral,
+          'subtitle': l10n.helpGeneralSubtitle,
+          'onTap': () {
+            print("General");
+          },
+        },
+        {
+          'icon': Icons.monetization_on_outlined,
+          'color': Colors.orange,
+          'title': l10n.helpPackages,
+          'subtitle': l10n.helpPackagesSubtitle,
+          'onTap': () {
+            print("Packages");
+          },
+        },
+        {
+          'icon': Icons.account_balance_wallet_outlined,
+          'color': Colors.redAccent,
+          'title': l10n.helpWallet,
+          'subtitle': l10n.helpWalletSubtitle,
+          'onTap': () {
+            print("wallet");
+          },
+        },
+        {
+          'icon': Icons.person_outline_rounded,
+          'color': Colors.lightBlue,
+          'title': l10n.helpAgents,
+          'subtitle': l10n.helpAgentsSubtitle,
+          'onTap': () {
+            print("agents");
+          },
+        },
+      ];
 
   final List<Map<String, dynamic>> ridesList = [
     {

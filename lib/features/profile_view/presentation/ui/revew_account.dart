@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
@@ -43,6 +44,7 @@ class _RevewAccountState extends State<RevewAccount> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     final avatarRadius = (0.095.w).clamp(32.0, 46.0);
 
     return Scaffold(
@@ -72,7 +74,7 @@ class _RevewAccountState extends State<RevewAccount> {
                         Expanded(
                           child: Center(
                             child: Text(
-                              "Revew Account",
+                              l10n.revewAccount,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: textTheme.bodyLarge!.copyWith(
@@ -93,67 +95,67 @@ class _RevewAccountState extends State<RevewAccount> {
                   ),
                   SizedBox(height: 0.02.h),
                   PersonDataWidget(
-                    text: "Full Name",
+                    text: l10n.fullName,
                     controller: namecontroller1,
                     hintText: "Gehad Wael",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Date of birth",
+                    text: l10n.dateOfBirth,
                     controller: datecontroller1,
                     hintText: "15/01/2005",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Gender",
+                    text: l10n.gender,
                     controller: gendercontroller1,
-                    hintText: "Female",
+                    hintText: l10n.female,
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Phone",
+                    text: l10n.phone,
                     controller: phonecontroller1,
                     hintText: "+20 100 197 8380",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Email",
+                    text: l10n.email,
                     controller: emailcontroller1,
                     hintText: "bgamaal590@gmail.com",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "University",
+                    text: l10n.university,
                     controller: unicontroller1,
-                    hintText: "Zagazig National University",
+                    hintText: l10n.uniZagazig,
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Faculty",
+                    text: l10n.faculty,
                     controller: faccontroller1,
-                    hintText: "Computers and Informatics Aviation",
+                    hintText: l10n.facComputers,
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Academic Year",
+                    text: l10n.academicYear,
                     controller: acadimcontroller1,
-                    hintText: "2",
+                    hintText: l10n.yearSecond,
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "City",
+                    text: l10n.city,
                     controller: citycontroller1,
                     hintText: "Mit Ghamr",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Line",
+                    text: l10n.line,
                     controller: linecontroller1,
-                    hintText: "1",
+                    hintText: l10n.lineN('1'),
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Street",
+                    text: l10n.street,
                     controller: streetcontroller1,
                     hintText: "Daqdos street",
                   ),
@@ -168,7 +170,7 @@ class _RevewAccountState extends State<RevewAccount> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        "Save",
+                        l10n.save,
                         style: textTheme.titleMedium!.copyWith(
                           color: AppColors.white,
                         ),

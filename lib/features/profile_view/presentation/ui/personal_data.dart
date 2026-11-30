@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/custom_text_field.dart';
@@ -40,6 +41,7 @@ class _PersonalDataState extends State<PersonalData> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     final avatarRadius = (0.095.w).clamp(32.0, 46.0);
     final badgeRadius = (0.035.w).clamp(11.0, 16.0);
 
@@ -70,7 +72,7 @@ class _PersonalDataState extends State<PersonalData> {
                         Expanded(
                           child: Center(
                             child: Text(
-                              "Personal Date",
+                              l10n.personalDate,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: textTheme.bodyLarge!.copyWith(
@@ -92,8 +94,8 @@ class _PersonalDataState extends State<PersonalData> {
                         radius: avatarRadius,
                         backgroundImage: const AssetImage("assets/images/OIP.png"),
                       ),
-                      Positioned(
-                        right: 0,
+                      PositionedDirectional(
+                        end: 0,
                         bottom: 0,
                         child: GestureDetector(
                           onTap: () {},
@@ -113,46 +115,46 @@ class _PersonalDataState extends State<PersonalData> {
                   ),
                   SizedBox(height: 0.02.h),
                   PersonDataWidget(
-                    text: "Full Name",
+                    text: l10n.fullName,
                     controller: namecontroller,
                     hintText: "Gehad Wael",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Date of birth",
+                    text: l10n.dateOfBirth,
                     controller: datecontroller,
                     hintText: "15/01/2005",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Gender",
+                    text: l10n.gender,
                     controller: gendercontroller,
-                    hintText: "Female",
+                    hintText: l10n.female,
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Phone",
+                    text: l10n.phone,
                     controller: phonecontroller,
                     hintText: "+20 100 197 8380",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Email",
+                    text: l10n.email,
                     controller: emailcontroller,
                     hintText: "bgamaal590@gmail.com",
                   ),
                   SizedBox(height: 0.012.h),
                   PersonDataWidget(
-                    text: "Change Password",
+                    text: l10n.changePassword,
                     controller: currentPasswordcontroller,
-                    hintText: "Current Password",
+                    hintText: l10n.currentPassword,
                     obscureText: true,
                   ),
                   SizedBox(height: 0.015.h),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 0.05.w),
                     child: CustomTextField(
-                      hintText: "New Password",
+                      hintText: l10n.newPassword,
                       controller: newPasswordcontroller,
                       obscureText: true,
                     ),
@@ -161,7 +163,7 @@ class _PersonalDataState extends State<PersonalData> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 0.05.w),
                     child: CustomTextField(
-                      hintText: "Confirm Password",
+                      hintText: l10n.confirmPassword,
                       controller: confirmPasswordcontroller,
                       obscureText: true,
                     ),
@@ -177,7 +179,7 @@ class _PersonalDataState extends State<PersonalData> {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        "Save",
+                        l10n.save,
                         style: textTheme.titleMedium!.copyWith(
                           color: AppColors.white,
                         ),

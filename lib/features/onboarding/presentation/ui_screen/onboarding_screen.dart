@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/features/onboarding/presentation/components/build_onboarding_item.dart';
 import 'package:isco_bus/features/onboarding/presentation/controller/cubit/page_view_cubit.dart';
 import 'package:isco_bus/features/onboarding/presentation/domain/entities/onboarding_model.dart';
@@ -29,12 +30,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         body: BlocConsumer<PageViewCubit, PageViewState>(
           listener: (context, state) {},
           builder: (context, state) {
+            final slides = onboardingData(context.l10n);
             return PageView.builder(
               controller: pageController,
               physics: const BouncingScrollPhysics(),
-              itemCount: onboardingData.length,
+              itemCount: slides.length,
               itemBuilder: (context, index) =>
-                  buildOnboardingItem(context, index, pageController),
+                  buildOnboardingItem(context, index, pageController, slides),
             );
           },
         ),

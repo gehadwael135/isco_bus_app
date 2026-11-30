@@ -8,7 +8,7 @@ class DioHelper {
   static void init() {
     dio = Dio(
       BaseOptions(
-        baseUrl: '', // https://your-base-url.com/
+        baseUrl: '', 
         headers: {
           'Accept': 'application/json',
         },

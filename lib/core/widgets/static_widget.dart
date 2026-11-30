@@ -1,35 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:glassify/glassify.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 
-Widget staticText(BuildContext context) => RichText(
-  textAlign: TextAlign.center,
-  text: TextSpan(
-    style: Theme.of(
-      context,
-    ).textTheme.titleMedium!.copyWith(color: AppColors.secondaryGray),
-    children: [
-      const TextSpan(text: 'By continuing, you agree to our '),
-      TextSpan(
-        text: 'Terms',
-        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-          fontWeight: .bold,
+Widget staticText(BuildContext context) {
+  final l10n = context.l10n;
+  return RichText(
+    textAlign: TextAlign.center,
+    text: TextSpan(
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium!.copyWith(color: AppColors.secondaryGray),
+      children: [
+        TextSpan(text: l10n.agreePrefix),
+        TextSpan(
+          text: l10n.terms,
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-      ),
-      const TextSpan(text: ' and '),
-      TextSpan(
-        text: 'Privacy Policy',
-        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-          fontWeight: .bold,
+        TextSpan(text: l10n.and),
+        TextSpan(
+          text: l10n.privacyPolicy,
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-      ),
-      const TextSpan(text: '.'),
-    ],
-  ),
-);
+        const TextSpan(text: '.'),
+      ],
+    ),
+  );
+}
 
   Future<void> staticDialoge(BuildContext context)async {
  await
@@ -85,7 +89,7 @@ Widget staticText(BuildContext context) => RichText(
                     SizedBox(height: 0.01.h),
 
                     Text(
-                      "Check your email",
+                      context.l10n.checkYourEmail,
                       textAlign: .center,
                       style: Theme.of(context).textTheme.displayLarge!.copyWith(
                         fontWeight: .w600,
@@ -96,7 +100,7 @@ Widget staticText(BuildContext context) => RichText(
                     SizedBox(height: 0.01.h),
 
                     Text(
-                      "We have send password recovery \ninstruction to your email",
+                      context.l10n.passwordRecoverySent,
                       textAlign: .center,
                       style: Theme.of(context).textTheme.labelLarge!.copyWith(
                         fontWeight: .w500,

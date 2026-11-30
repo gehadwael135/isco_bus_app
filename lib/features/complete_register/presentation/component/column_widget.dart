@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:gradient_glow_border/gradient_glow_border.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
@@ -27,7 +28,7 @@ class ColumnWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            "Image of the Card",
+            context.l10n.imageOfTheCard,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           SizedBox(height: 0.015.h),
@@ -63,7 +64,7 @@ class ColumnWidget extends StatelessWidget {
                               ),
                               SizedBox(height: 0.01.h),
                               Text(
-                                "Upload",
+                                context.l10n.upload,
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium!
@@ -93,7 +94,7 @@ class ColumnWidget extends StatelessWidget {
             end: Alignment.centerRight,
             borderRadius: 16,
             child: Text(
-              "Register",
+              context.l10n.register,
               style: Theme.of(context)
                   .textTheme
                   .titleMedium!

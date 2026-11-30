@@ -31,7 +31,7 @@ class PersonDataWidget extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 0.06.w),
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
               text,
               maxLines: 1,

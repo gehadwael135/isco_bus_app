@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/custom_text_field.dart';
@@ -25,6 +26,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       body: Form(
         key: _formKey,
@@ -37,9 +39,9 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 height: 0.22.h,
                 child: Stack(
                   children: [
-                    Positioned(
+                    PositionedDirectional(
                       top: 0.07.h,
-                      left: 0.04.w,
+                      start: 0.04.w,
                       child: IconButton(
                         onPressed: () {
                           Navigator.pop(context);
@@ -51,7 +53,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 ),
               ),
               Text(
-                "Forgot password",
+                l10n.forgotPasswordTitle,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(
                       fontWeight: FontWeight.w600,
@@ -63,7 +65,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 0.08.w),
                 child: Text(
-                  "Enter your email account to reset \n your password",
+                  l10n.forgotPasswordHint,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w400,
@@ -74,11 +76,11 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               SizedBox(height: 0.05.h),
               CustomTextField(
                 horizontal: 0.05.w,
-                hintText: "Enter Email, Username or Phone Number",
+                hintText: l10n.enterEmailUsernamePhone,
                 controller: controller,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return "Please enter your email, username or phone number";
+                    return l10n.pleaseEnterEmailUsernamePhone;
                   }
 
                   final input = value.trim();
@@ -98,7 +100,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     return null;
                   }
 
-                  return "Enter a valid email, username or phone number";
+                  return l10n.enterValidEmailUsernamePhone;
                 },
               ),
               SizedBox(height: 0.06.h),
@@ -130,7 +132,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     }
                   },
                   child: Text(
-                    "Reset Password",
+                    l10n.resetPassword,
                     style: Theme.of(context)
                         .textTheme
                         .titleMedium!

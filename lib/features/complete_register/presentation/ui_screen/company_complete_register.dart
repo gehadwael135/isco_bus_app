@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/features/bottom_navigation/presentation/ui_screen/bottom_navigation_view.dart';
@@ -43,6 +44,7 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
           listener: (context, state) {},
           builder: (context, state) {
             var cubit = context.read<CompleteRegisterCubit>();
+            final l10n = context.l10n;
             return Form(
               key: _formKey,
               child: SingleChildScrollView(
@@ -67,10 +69,10 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Align(
-                                alignment: Alignment.centerLeft,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Padding(
-                                  padding: EdgeInsets.only(
-                                    left: 0.03.w,
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: 0.03.w,
                                     top: 0.01.h,
                                   ),
                                   child: IconButton(
@@ -86,7 +88,7 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.05.w),
                                 child: GradientText(
-                                  'Complete Registration',
+                                  l10n.completeRegistration,
                                   textAlign: TextAlign.center,
                                   style:
                                       Theme.of(context).textTheme.headlineLarge,
@@ -104,7 +106,7 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.08.w),
                                 child: Text(
-                                  "Make sure that all Information on the previous page is correct",
+                                  l10n.completeRegistrationHint,
                                   textAlign: TextAlign.center,
                                   style:
                                       Theme.of(context).textTheme.labelMedium,
@@ -112,15 +114,15 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                               ),
                               SizedBox(height: 0.03.h),
                               CompanyTextField(
-                                text: "Company Name",
+                                text: l10n.companyName,
                                 controller: nameController,
-                                hintText: "Enter Company Name",
+                                hintText: l10n.enterCompanyName,
                               ),
                               SizedBox(height: 0.015.h),
                               CompanyTextField(
-                                text: "Company Headquarters",
+                                text: l10n.companyHeadquarters,
                                 controller: headquartersController,
-                                hintText: "Enter Company Headquarters",
+                                hintText: l10n.enterCompanyHeadquarters,
                               ),
                             ],
                           ),
@@ -129,15 +131,15 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                     ),
                     SizedBox(height: 0.015.h),
                     CompanyTextField(
-                      text: "City",
+                      text: l10n.city,
                       controller: cityController,
-                      hintText: "Enter City",
+                      hintText: l10n.enterCity,
                     ),
                     SizedBox(height: 0.015.h),
                     CompanyTextField(
-                      text: "Address in Detail",
+                      text: l10n.addressInDetail,
                       controller: addressController,
-                      hintText: "Enter Address in Detail",
+                      hintText: l10n.enterAddressInDetail,
                     ),
                     SizedBox(height: 0.025.h),
                     ColumnWidget(

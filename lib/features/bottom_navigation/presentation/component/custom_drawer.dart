@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
+import 'package:isco_bus/core/localization/widgets/language_sheet.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/theme/cubit/theme_cubit.dart';
@@ -19,6 +21,8 @@ class CustomDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final themeMode = context.watch<ThemeCubit>().state;
     final isLight = themeMode == ThemeMode.light;
     final isDark = themeMode == ThemeMode.dark;
@@ -33,9 +37,11 @@ class CustomDrawer extends StatelessWidget {
         width: drawerWidth,
         height: double.infinity,
         child: ClipRRect(
-          borderRadius: const BorderRadius.only(
-            topRight: Radius.circular(30),
-            bottomRight: Radius.circular(30),
+          borderRadius: BorderRadius.only(
+            topLeft: isRtl ? const Radius.circular(30) : Radius.zero,
+            bottomLeft: isRtl ? const Radius.circular(30) : Radius.zero,
+            topRight: isRtl ? Radius.zero : const Radius.circular(30),
+            bottomRight: isRtl ? Radius.zero : const Radius.circular(30),
           ),
           child: GlassifyWidget(
             blurSigma: 5.7,
@@ -79,14 +85,14 @@ class CustomDrawer extends StatelessWidget {
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             color: AppColors.white,
-                                            fontSize: (0.04.w)
+                                            fontSize: (0.03.w)
                                                 .clamp(14.0, 18.0),
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         SizedBox(height: 0.003.h),
                                         Text(
-                                          'Student',
+                                          l10n.student,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
@@ -115,72 +121,72 @@ class CustomDrawer extends StatelessWidget {
                         physics: const BouncingScrollPhysics(),
                         padding: EdgeInsets.zero,
                         children: [
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.home,
-                            title: 'Home',
+                            title: l10n.home,
                             onTap: () => onItemTap(2),
                             itemIndex: 2,
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.map_outlined,
-                            title: 'Drive Map',
+                            title: l10n.driveMap,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.add_box_outlined,
-                            title: 'Request Line',
+                            title: l10n.requestLine,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.qr_code_2,
-                            title: 'My QR Code',
+                            title: l10n.myQrCode,
                             onTap: () => onItemTap(3),
                             itemIndex: 3,
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.card_membership,
-                            title: 'My Packages',
+                            title: l10n.myPackages,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.directions_bus_outlined,
-                            title: 'Trips',
+                            title: l10n.trips,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.account_balance_wallet_outlined,
-                            title: 'My Wallet',
+                            title: l10n.myWallet,
                             onTap: () => onItemTap(1),
                             itemIndex: 1,
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.local_offer_outlined,
-                            title: 'Cashback',
+                            title: l10n.cashback,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.location_city_outlined,
-                            title: 'Request City',
+                            title: l10n.requestCity,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.language,
-                            title: 'Change Language',
-                            onTap: () {},
+                            title: l10n.changeLanguage,
+                            onTap: () => showLanguageSheet(context),
                             selectedIndex: selectedIndex,
                           ),
-                          _DrawerItem(
+                          DrawerItem(
                             icon: Icons.help_outline,
-                            title: "FAQ'S",
+                            title: l10n.faqs,
                             onTap: () {},
                             selectedIndex: selectedIndex,
                           ),
@@ -213,7 +219,7 @@ class CustomDrawer extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    'Call Us',
+                                    l10n.callUs,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -223,7 +229,7 @@ class CustomDrawer extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    'Call & Whatsapp',
+                                    l10n.callAndWhatsapp,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -271,7 +277,7 @@ class CustomDrawer extends StatelessWidget {
                                   SizedBox(width: 0.015.w),
                                   Flexible(
                                     child: Text(
-                                      'Light',
+                                      l10n.light,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -309,7 +315,7 @@ class CustomDrawer extends StatelessWidget {
                                   SizedBox(width: 0.015.w),
                                   Flexible(
                                     child: Text(
-                                      'Dark',
+                                      l10n.dark,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -343,14 +349,14 @@ class CustomDrawer extends StatelessWidget {
   }
 }
 
-class _DrawerItem extends StatelessWidget {
+class DrawerItem extends StatelessWidget {
   final IconData icon;
   final String title;
   final VoidCallback onTap;
   final int? itemIndex;
   final int selectedIndex;
 
-  const _DrawerItem({
+  const DrawerItem({
     required this.icon,
     required this.title,
     required this.onTap,

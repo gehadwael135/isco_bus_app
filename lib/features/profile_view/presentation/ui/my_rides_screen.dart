@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/features/profile_view/presentation/component/ride_history_card.dart';
 import 'package:isco_bus/features/profile_view/presentation/controller/cubit/settings_cubit.dart';
@@ -10,6 +11,7 @@ class MyRidesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return BlocProvider(
       create: (context) => SettingsCubit(),
@@ -28,7 +30,7 @@ class MyRidesScreen extends StatelessWidget {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            'My Ride',
+            l10n.myRide,
             style: textTheme.titleLarge!.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: (0.045.w).clamp(16.0, 21.0),
@@ -55,9 +57,9 @@ class MyRidesScreen extends StatelessWidget {
                             Flexible(
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
+                                alignment: AlignmentDirectional.centerStart,
                                 child: Text(
-                                  'Total Ride: ${cubit.ridesList.length}',
+                                  l10n.totalRide('${cubit.ridesList.length}'),
                                   maxLines: 1,
                                   style: TextStyle(
                                     fontSize: (0.035.w).clamp(12.5, 15.5),
@@ -73,9 +75,9 @@ class MyRidesScreen extends StatelessWidget {
                             Flexible(
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerRight,
+                                alignment: AlignmentDirectional.centerEnd,
                                 child: Text(
-                                  'Time out: 20',
+                                  l10n.timeOut('20'),
                                   maxLines: 1,
                                   style: TextStyle(
                                     fontSize: (0.035.w).clamp(12.5, 15.5),
@@ -96,13 +98,15 @@ class MyRidesScreen extends StatelessWidget {
                             itemCount: cubit.ridesList.length,
                             itemBuilder: (context, index) {
                               final ride = cubit.ridesList[index];
+                              final isToday = ride['date'] == 'Today';
                               return RideHistoryCard(
                                 rideId: ride['rideId'],
                                 busName: ride['busName'],
-                                date: ride['date'],
-                                statusText: ride['statusText'],
+                                date: isToday ? l10n.today : ride['date'],
+                                statusText: l10n.isComplete,
                                 statusColor: ride['statusColor'],
                                 busImage: ride['busImage'],
+                                isToday: isToday,
                                 onTap: () {},
                               );
                             },

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
+import 'package:isco_bus/core/localization/cubit/locale_cubit.dart';
+import 'package:isco_bus/core/localization/widgets/language_sheet.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
-import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
-import 'package:isco_bus/core/widgets/grediant_button.dart';
 import 'package:isco_bus/features/profile_view/presentation/component/custom_gradient_switch.dart';
 import 'package:isco_bus/features/profile_view/presentation/component/setting_component.dart';
 import 'package:isco_bus/features/profile_view/presentation/controller/cubit/settings_cubit.dart';
@@ -23,6 +24,8 @@ class Setting extends StatelessWidget {
           listener: (context, state) {},
           builder: (context, state) {
             final cubit = context.read<SettingsCubit>();
+            final l10n = context.l10n;
+            final locale = context.watch<LocaleCubit>().state;
             return SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -47,7 +50,7 @@ class Setting extends StatelessWidget {
                               Expanded(
                                 child: Center(
                                   child: Text(
-                                    "Settings",
+                                    l10n.settings,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: textTheme.bodyLarge!.copyWith(
@@ -62,14 +65,14 @@ class Setting extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.06.w,
-                            right: 0.06.w,
+                          padding: EdgeInsetsDirectional.only(
+                            start: 0.06.w,
+                            end: 0.06.w,
                             top: 0.03.h,
                             bottom: 0.01.h,
                           ),
                           child: Text(
-                            "PROFILE",
+                            l10n.profileSection,
                             style: textTheme.bodySmall!.copyWith(
                               color: outlineColor,
                               fontWeight: FontWeight.w600,
@@ -87,7 +90,7 @@ class Setting extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  "Push Notification",
+                                  l10n.pushNotification,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme.bodyLarge!.copyWith(
@@ -116,7 +119,7 @@ class Setting extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  "Location",
+                                  l10n.location,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme.bodyLarge!.copyWith(
@@ -136,19 +139,21 @@ class Setting extends StatelessWidget {
                           ),
                         ),
                         SettingComponent(
-                          title: "Language",
-                          trailing: cubit.selectedLanguage.split(' ').first,
-                          onTap: () => showLanguageSheet(context, cubit),
+                          title: l10n.language,
+                          trailing: locale.languageCode == 'ar'
+                              ? l10n.arabicEg
+                              : l10n.englishUs,
+                          onTap: () => showLanguageSheet(context),
                         ),
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.06.w,
-                            right: 0.06.w,
+                          padding: EdgeInsetsDirectional.only(
+                            start: 0.06.w,
+                            end: 0.06.w,
                             top: 0.03.h,
                             bottom: 0.01.h,
                           ),
                           child: Text(
-                            "OTHER",
+                            l10n.otherSection,
                             style: textTheme.bodySmall!.copyWith(
                               color: outlineColor,
                               fontWeight: FontWeight.w600,
@@ -157,35 +162,32 @@ class Setting extends StatelessWidget {
                           ),
                         ),
                         SettingComponent(
-                          title: "About Iscobus",
+                          title: l10n.aboutIscobus,
                           onTap: () {
                             showGlassPopup(
                               context,
-                              title: "About Iscobus",
-                              content:
-                                  "Isco Bus Company is an Egyptian joint stock company that owns many brands, its old name is isco Travel and it has been working in the field of transporting liquids and students to public transportation since 2014.Isco Bus Company is one of the best private sector companies working in the field of public transportation under the Ministry of Transportation.Isco Bus Company provides technical development solutions using information technology and controlling light materials and students transportation services throughout the year, and is distinguished by its services to users to simplify their lives, and thus in transportation an oasis in delivery.",
+                              title: l10n.aboutIscobus,
+                              content: l10n.aboutIscobusContent,
                             );
                           },
                         ),
                         SettingComponent(
-                          title: "Privacy Policy",
+                          title: l10n.privacyPolicy,
                           onTap: () {
                             showGlassPopup(
                               context,
-                              title: "Privacy Policy",
-                              content:
-                                  "An app privacy policy is a legal document that discloses how your app collects, uses, stores, and shares user’s data. This data may include names, email addresses, phone numbers, IP addresses, payment information, and even behavioural data. Whether your app is for iOS, Android, or the web, you must clearly communicate your data practices to comply with legal requirements and maintain user trust.",
+                              title: l10n.privacyPolicy,
+                              content: l10n.privacyPolicyContent,
                             );
                           },
                         ),
                         SettingComponent(
-                          title: "Terms and Conditions",
+                          title: l10n.termsAndConditions,
                           onTap: () {
                             showGlassPopup(
                               context,
-                              title: "Terms and Conditions",
-                              content:
-                                  "Terms of service are the legal agreements between service providers and the service consumers. The person must agree to abide by the terms of service in order to use the offered service. Terms of service can also be merely a disclaimer, especially regarding the use of websites.",
+                              title: l10n.termsAndConditions,
+                              content: l10n.termsAndConditionsContent,
                             );
                           },
                         ),
@@ -275,130 +277,6 @@ class Setting extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  void showLanguageSheet(BuildContext context, SettingsCubit cubit) {
-    final textTheme = Theme.of(context).textTheme;
-
-    showModalBottomSheet(
-      showDragHandle: false,
-      enableDrag: false,
-      isDismissible: false,
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) => BlocProvider.value(
-        value: cubit,
-        child: BlocBuilder<SettingsCubit, SettingsState>(
-          builder: (context, state) {
-            return ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(18),
-              ),
-              child: GlassifyWidget(
-                width: double.infinity,
-                height: (0.45.h).clamp(310.0, 480.0),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 0.05.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 0.012.h),
-                      Center(
-                        child: Container(
-                          width: (0.15.w).clamp(48.0, 76.0),
-                          height: (0.006.h).clamp(4.0, 7.0),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                          .colorScheme
-                          .onSurface
-                          .withValues(alpha: 0.7),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 0.02.h),
-                      Text(
-                        "Select Language",
-                        style: textTheme.bodyMedium!.copyWith(
-                          fontWeight: FontWeight.w600,
-                          fontSize: (0.04.w).clamp(14.5, 18.0),
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                      ),
-                      SizedBox(height: 0.025.h),
-                      languageTile(context, cubit, "English (US)", "🇺🇸"),
-                      SizedBox(height: 0.015.h),
-                      languageTile(context, cubit, "Arabic (EG)", "🇪🇬"),
-                      const Spacer(),
-                      GrediantButton(
-                        width: double.infinity,
-                        height: (0.07.h).clamp(48.0, 60.0),
-                        onTap: () => Navigator.pop(context),
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        borderRadius: 30,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            "Select",
-                            style: textTheme.titleMedium!.copyWith(
-                              color: AppColors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 0.02.h),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget languageTile(
-    BuildContext context,
-    SettingsCubit cubit,
-    String language,
-    String flag,
-  ) {
-    final selected = cubit.selectedLanguage == language;
-    final avatarRadius = (0.04.w).clamp(13.0, 18.0);
-
-    return GlassifyWidget(
-      child: ListTile(
-        dense: true,
-        contentPadding: EdgeInsets.symmetric(horizontal: 0.02.w),
-        leading: CircleAvatar(
-          radius: avatarRadius,
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              flag,
-              style: TextStyle(fontSize: (0.036.w).clamp(13.0, 16.0)),
-            ),
-          ),
-        ),
-        title: Text(
-          language,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-            fontSize: (0.034.w).clamp(12.0, 15.0),
-            fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
-        trailing: selected
-            ? const Icon(Icons.check_circle, color: Colors.red, size: 20)
-            : null,
-        onTap: () => cubit.changeLanguage(language),
       ),
     );
   }

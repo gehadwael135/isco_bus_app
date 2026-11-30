@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
@@ -10,6 +11,7 @@ class ChooseTypeAccount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 230, 229, 229),
       body: SafeArea(
@@ -21,7 +23,7 @@ class ChooseTypeAccount extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 0.06.w), 
               child: GradientText(
-                'Choose the type of account you want to create on the ISCO BUS APP',
+                l10n.chooseAccountType,
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
@@ -37,7 +39,7 @@ class ChooseTypeAccount extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 0.08.w),
               child: Text(
-                "Where Journeys Begin, Adventures Unfold, and\n Memories Last Forever.",
+                l10n.journeysTaglineShort,
                 style: Theme.of(context).textTheme.labelSmall!.copyWith(
                       fontWeight: FontWeight.w500,
                       color: AppColors.thirdGray,
@@ -68,21 +70,21 @@ class ChooseTypeAccount extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _buildAccountTypeButton(
+                          buildAccountTypeButton(
                             context,
-                            title: "Student",
+                            title: l10n.student,
                             accountType: "Student",
                           ),
                           SizedBox(height: 0.028.h),
-                          _buildAccountTypeButton(
+                          buildAccountTypeButton(
                             context,
-                            title: "Doctor University",
+                            title: l10n.doctorUniversity,
                             accountType: "Doctor University",
                           ),
                           SizedBox(height: 0.028.h),
-                          _buildAccountTypeButton(
+                          buildAccountTypeButton(
                             context,
-                            title: "Company",
+                            title: l10n.company,
                             accountType: "Company",
                           ),
                         ],
@@ -99,7 +101,7 @@ class ChooseTypeAccount extends StatelessWidget {
   }
 
  
-  Widget _buildAccountTypeButton(
+  Widget buildAccountTypeButton(
     BuildContext context, {
     required String title,
     required String accountType,

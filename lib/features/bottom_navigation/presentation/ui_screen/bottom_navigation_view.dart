@@ -60,10 +60,10 @@ class BottomNavigationView extends StatelessWidget {
   ),
 
  
-  Positioned(
+  PositionedDirectional(
     top: 0,
     bottom: 0,
-    left: 0,
+    start: 0,
     child: CustomDrawer(
        selectedIndex: state.currentIndex,
       onClose: cubit.closeDrawer,

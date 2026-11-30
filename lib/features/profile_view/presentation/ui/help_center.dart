@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/features/profile_view/presentation/component/help_category_card.dart';
 import 'package:isco_bus/features/profile_view/presentation/controller/cubit/settings_cubit.dart';
@@ -10,6 +11,7 @@ class HelpCenterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return BlocProvider(
       create: (context) => SettingsCubit(),
@@ -28,7 +30,7 @@ class HelpCenterScreen extends StatelessWidget {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            'Help Center',
+            l10n.helpCenter,
             style: textTheme.titleLarge!.copyWith(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: (0.045.w).clamp(16.0, 21.0),
@@ -51,7 +53,7 @@ class HelpCenterScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: 0.02.h),
                         Text(
-                          'Hi, how we can help you?',
+                          l10n.helpGreeting,
                           style: textTheme.titleMedium!.copyWith(
                             fontSize: (0.042.w).clamp(15.0, 18.0),
                             fontWeight: FontWeight.w600,
@@ -72,7 +74,7 @@ class HelpCenterScreen extends StatelessWidget {
                               filled: true,
                               fillColor:
                                   Theme.of(context).colorScheme.surface,
-                              hintText: 'Search',
+                              hintText: l10n.search,
                               hintStyle: TextStyle(
                                 color: Theme.of(context).colorScheme.outline,
                                 fontSize: (0.036.w).clamp(13.0, 16.0),
@@ -108,9 +110,9 @@ class HelpCenterScreen extends StatelessWidget {
                         Expanded(
                           child: ListView.builder(
                             physics: const BouncingScrollPhysics(),
-                            itemCount: cubit.helpCategories.length,
+                            itemCount: cubit.helpCategoriesFor(l10n).length,
                             itemBuilder: (context, index) {
-                              final item = cubit.helpCategories[index];
+                              final item = cubit.helpCategoriesFor(l10n)[index];
                               return HelpCategoryCard(
                                 icon: item['icon'],
                                 iconColor: item['color'],
