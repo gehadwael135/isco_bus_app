@@ -279,7 +279,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               .surfaceContainerHighest,
                                       child: Image.asset(
                                         "assets/images/Oval.png",
-                                        width: 0.09.w,
+                                        width: 0.2.w,
                                       ),
                                     ),
                                     SizedBox(height: 0.01.h),
@@ -323,7 +323,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               .surfaceContainerHighest,
                                       child: Image.asset(
                                         "assets/images/Oval (1).png",
-                                        width: 0.09.w,
+                                        width: 0.2.w,
                                       ),
                                     ),
                                     SizedBox(height: 0.01.h),

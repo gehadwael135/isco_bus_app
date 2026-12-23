@@ -7,8 +7,8 @@ class LocaleCubit extends Cubit<Locale> {
 
   static const storageKey = 'language_code';
 
-  static const Locale english = Locale('en');
-  static const Locale arabic = Locale('ar');
+  static const Locale english = Locale('en', 'US');
+  static const Locale arabic = Locale('ar', 'EG');
 
   static Locale _load() {
     final stored = CacheHelper.getCacheData(key: storageKey);

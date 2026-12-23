@@ -6,6 +6,9 @@ import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/theme/cubit/theme_cubit.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
+import 'package:isco_bus/features/drive_map/presentation/ui_screen/drive_map_screen.dart';
+import 'package:isco_bus/features/my_package/presentation/ui_screen/my_package_screen.dart';
+import 'package:isco_bus/features/request_line/presentation/ui_screen/request_line_screen.dart';
 
 class CustomDrawer extends StatelessWidget {
   final VoidCallback onClose;
@@ -85,8 +88,10 @@ class CustomDrawer extends StatelessWidget {
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             color: AppColors.white,
-                                            fontSize: (0.03.w)
-                                                .clamp(14.0, 18.0),
+                                            fontSize: (0.03.w).clamp(
+                                              14.0,
+                                              18.0,
+                                            ),
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
@@ -101,8 +106,10 @@ class CustomDrawer extends StatelessWidget {
                                                     alpha: 0.7,
                                                   )
                                                 : const Color(0xff3B3B3B),
-                                            fontSize: (0.032.w)
-                                                .clamp(11.5, 14.5),
+                                            fontSize: (0.032.w).clamp(
+                                              11.5,
+                                              14.5,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -131,13 +138,25 @@ class CustomDrawer extends StatelessWidget {
                           DrawerItem(
                             icon: Icons.map_outlined,
                             title: l10n.driveMap,
-                            onTap: () {},
+                            onTap: () {
+                                Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => DriveMapScreen(),
+                                ),
+                              );
+                            },
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
                             icon: Icons.add_box_outlined,
                             title: l10n.requestLine,
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => RequestLineScreen(),
+                                ),
+                              );
+                            },
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
@@ -150,7 +169,13 @@ class CustomDrawer extends StatelessWidget {
                           DrawerItem(
                             icon: Icons.card_membership,
                             title: l10n.myPackages,
-                            onTap: () {},
+                            onTap: () {
+                                Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => MyPackageScreen(),
+                                ),
+                              );
+                            },
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
@@ -284,8 +309,7 @@ class CustomDrawer extends StatelessWidget {
                                         color: isLight
                                             ? AppColors.white
                                             : Colors.white60,
-                                        fontSize:
-                                            (0.034.w).clamp(12.0, 15.0),
+                                        fontSize: (0.034.w).clamp(12.0, 15.0),
                                         fontWeight: isLight
                                             ? FontWeight.w600
                                             : FontWeight.w400,
@@ -322,8 +346,7 @@ class CustomDrawer extends StatelessWidget {
                                         color: isDark
                                             ? AppColors.white
                                             : Colors.white60,
-                                        fontSize:
-                                            (0.034.w).clamp(12.0, 15.0),
+                                        fontSize: (0.034.w).clamp(12.0, 15.0),
                                         fontWeight: isDark
                                             ? FontWeight.w600
                                             : FontWeight.w400,
@@ -370,13 +393,8 @@ class DrawerItem extends StatelessWidget {
 
     final Widget drawerItem = ListTile(
       dense: true,
-      visualDensity: const VisualDensity(
-        horizontal: 0,
-        vertical: -4,
-      ),
-      contentPadding: EdgeInsets.symmetric(
-        horizontal: 0.03.w,
-      ),
+      visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+      contentPadding: EdgeInsets.symmetric(horizontal: 0.03.w),
       leading: Icon(
         icon,
         color: AppColors.white,
@@ -396,17 +414,11 @@ class DrawerItem extends StatelessWidget {
     );
 
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: 0.02.w,
-        vertical: 0.002.h,
-      ),
+      margin: EdgeInsets.symmetric(horizontal: 0.02.w, vertical: 0.002.h),
       child: isSelected
           ? ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: GlassifyWidget(
-                blurSigma: 11,
-                child: drawerItem,
-              ),
+              child: GlassifyWidget(blurSigma: 11, child: drawerItem),
             )
           : drawerItem,
     );

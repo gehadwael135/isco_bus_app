@@ -24,13 +24,23 @@ class GrediantButton extends StatelessWidget {
   final List<Color> ?colors;
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
       child: Container(
         width: width,
         height: height,
         decoration: BoxDecoration(
-          boxShadow: boxShadow,
+          boxShadow: boxShadow ??
+              (isDark
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primaryLightRed.withValues(alpha: 0.35),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null),
           borderRadius: BorderRadius.circular(borderRadius ?? 10),
           gradient: LinearGradient(
             colors:colors?? [AppColors.brightRed, AppColors.primary],

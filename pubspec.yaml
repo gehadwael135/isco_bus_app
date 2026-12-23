@@ -49,6 +49,8 @@ dependencies:
   dropdown_button2: ^3.1.0
   gradient_glow_border: ^2.0.2
   font_awesome_flutter: ^11.0.0
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
 
 dev_dependencies:
   flutter_test:

@@ -21,6 +21,8 @@ class GlassifyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveRadius = borderRadius??BorderRadius.circular(10);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = AppColors.white.withValues(alpha: isDark ? 0.32 : 1);
     return InkWell(
       onTap: onTap,
       child: SizedBox(
@@ -28,17 +30,17 @@ class GlassifyWidget extends StatelessWidget {
         height: height,
         child: Glassify(
           blurSigma: blurSigma ?? 5.0,
-          borderColor: AppColors.white,
+          borderColor: borderColor,
           decoration: BoxDecoration(
             border: Border(
-              left: BorderSide(color: AppColors.white, width: 0.6),
-              right: BorderSide(color: AppColors.white, width: 0.6),
-              top: BorderSide(color: AppColors.white, width: 0.21),
-              bottom: BorderSide(color: AppColors.white, width: 0.3),
+              left: BorderSide(color: borderColor, width: 0.6),
+              right: BorderSide(color: borderColor, width: 0.6),
+              top: BorderSide(color: borderColor, width: 0.21),
+              bottom: BorderSide(color: borderColor, width: 0.3),
             ),
             borderRadius: BorderRadius.circular(10),
           ),
-          opacity: 0.1,
+          opacity: isDark ? 0.22 : 0.1,
           borderRadius: effectiveRadius,
           padding: const EdgeInsets.all(10),
           child: Center(child: child),

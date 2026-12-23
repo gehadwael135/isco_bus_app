@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
+import 'package:isco_bus/features/subscribe_now/presentation/ui_screen/subscribe_now_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -92,8 +93,10 @@ class HomeScreen extends StatelessWidget {
                                             height: imgH * 0.36,
                                             child: Image.asset(
                                               "assets/images/Car.png",
-                                              width: (imgW * 0.68)
-                                                  .clamp(140.0, 230.0),
+                                              width: (imgW * 0.68).clamp(
+                                                140.0,
+                                                230.0,
+                                              ),
                                               fit: BoxFit.contain,
                                             ),
                                           ),
@@ -156,7 +159,6 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
 
-                    
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.fromLTRB(
@@ -203,7 +205,13 @@ class HomeScreen extends StatelessWidget {
                             height: compact ? 42 : 48,
                             child: InkWell(
                               borderRadius: BorderRadius.circular(10),
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) => SubscribeNowScreen(),
+                                  ),
+                                );
+                              },
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.primary,
@@ -416,10 +424,7 @@ class HomeScreen extends StatelessWidget {
       width: double.infinity,
       height: compact ? 42 : 48,
       borderRadius: 17,
-      colors: const [
-        AppColors.darkGray,
-        AppColors.darkBlack,
-      ],
+      colors: const [AppColors.darkGray, AppColors.darkBlack],
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
       onTap: () {},

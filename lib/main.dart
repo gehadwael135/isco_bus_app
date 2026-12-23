@@ -6,7 +6,11 @@ import 'package:isco_bus/core/localization/cubit/locale_cubit.dart';
 import 'package:isco_bus/core/network/local/cashe_helper.dart';
 import 'package:isco_bus/core/theme/app_theme.dart';
 import 'package:isco_bus/core/theme/cubit/theme_cubit.dart';
+import 'package:isco_bus/features/my_package/presentation/ui_screen/my_package_screen.dart';
+import 'package:isco_bus/features/qr_view/presentation/ui/qr_view_screen.dart';
+import 'package:isco_bus/features/request_line/presentation/ui_screen/request_line_screen.dart';
 import 'package:isco_bus/features/splash_screen/presentation/ui_screen/splash_screen.dart';
+import 'package:isco_bus/features/drive_map/presentation/ui_screen/drive_map_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +44,7 @@ class MyApp extends StatelessWidget {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 localeResolutionCallback:
                     AppLocalizations.localeResolutionCallback,
-                home: const SplashScreen(),
+                home: const  SplashScreen(),
               );
             },
           );
