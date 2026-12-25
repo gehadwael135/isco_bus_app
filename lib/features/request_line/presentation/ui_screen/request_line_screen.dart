@@ -1,3 +1,5 @@
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/qr_view/presentation/ui/qr_view_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -103,6 +105,7 @@ class RequestLineScreen extends StatelessWidget {
                               end: Alignment.bottomCenter,
                               onTap: () {
                                 cubit.requestToday();
+                                push(context, const QrViewScreen());
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(

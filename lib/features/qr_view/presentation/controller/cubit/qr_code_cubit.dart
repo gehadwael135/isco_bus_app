@@ -1,3 +1,4 @@
+import 'package:isco_bus/features/qr_view/presentation/component/save_qr.dart';
 import 'package:bloc/bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:meta/meta.dart';
@@ -77,7 +78,16 @@ class QrCodeCubit extends Cubit<QrCodeState> {
     );
   }
 
-  void saveQr(String message) {
+  Future<void> saveQr({required String saved, required String failed}) async {
+    try {
+      await saveQrToGallery(state.qrPayload);
+      if (!isClosed) notify(saved);
+    } catch (_) {
+      if (!isClosed) notify(failed);
+    }
+  }
+
+  void notify(String message) {
     emit(
       QrCodeUpdated(
         mode: state.mode,

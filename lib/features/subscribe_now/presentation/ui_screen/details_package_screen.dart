@@ -1,3 +1,5 @@
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/subscribe_now/presentation/ui_screen/checkout_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -99,7 +101,14 @@ class DetailsPackageScreen extends StatelessWidget {
                         borderRadius: 12,
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
-                        onTap: () {},
+                        onTap: () {
+                          final seat = state.selectedSeat;
+                          if (seat == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.selectSeatFirst)));
+                            return;
+                          }
+                          push(context, CheckoutScreen(term: state.selectedTermIndex, seat: seat));
+                        },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,

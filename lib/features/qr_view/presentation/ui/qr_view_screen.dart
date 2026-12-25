@@ -1,3 +1,6 @@
+import 'package:flutter/services.dart';
+import 'package:isco_bus/features/qr_view/presentation/component/scan_camera_box.dart';
+import 'package:isco_bus/features/bottom_navigation/presentation/controller/cubit/bottom_navigation_cubit.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -40,6 +43,7 @@ class _QrViewScreenState extends State<QrViewScreen> {
       create: (context) => QrCodeCubit()..setMode(widget.initialMode),
       child: Scaffold(
         backgroundColor: scheme.surface,
+        appBar: context.read<BottomNavigationCubit?>() == null && Navigator.canPop(context) ? AppBar() : null,
         body: BlocConsumer<QrCodeCubit, QrCodeState>(
           listener: (context, state) {
             if (state.statusMessage.isNotEmpty) {
@@ -198,7 +202,7 @@ class _QrViewScreenState extends State<QrViewScreen> {
           ActionCard(
             icon: Icons.download,
             label: l10n.save,
-            onTap: () => cubit.saveQr(l10n.savedStatus),
+            onTap: () => cubit.saveQr(saved: l10n.savedStatus, failed: l10n.saveFailed),
           ),
         ],
       ),
@@ -209,56 +213,9 @@ class _QrViewScreenState extends State<QrViewScreen> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     return [
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 18),
-        decoration: BoxDecoration(
-          color: const Color(0xFF8E99B0),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          children: [
-            Text(
-              l10n.payment,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF26345A),
-              ),
-            ),
-            Text(
-              l10n.paymentScanHint,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: scheme.onPrimary, fontSize: 11),
-            ),
-            const SizedBox(height: 14),
-            Stack(
-              alignment: const Alignment(0, 0.6),
-              children: [
-                QrMatrixBox(payload: state.qrPayload, sizeFactor: 0.4),
-                Container(
-                  width: (0.44.w).clamp(160.0, 260.0),
-                  height: 4,
-                  color: kRed,
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              l10n.hold,
-              style: TextStyle(color: scheme.onPrimary, fontSize: 12),
-            ),
-            const SizedBox(height: 6),
-            CircleAvatar(
-              radius: 18,
-              backgroundColor: scheme.surface,
-              child: const Icon(Icons.flashlight_on, color: kRed),
-            ),
-          ],
-        ),
-      ),
+      // the camera only runs while the QR tab is visible
+      if ((context.watch<BottomNavigationCubit?>()?.state.currentIndex ?? 3) == 3)
+        ScanCameraBox(onCode: cubit.submitPaymentCode),
       const SizedBox(height: 32),
       CodeField(
         label: l10n.enterCode,
@@ -354,12 +311,15 @@ class _QrViewScreenState extends State<QrViewScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _darkButton(Icons.share, l10n.share, () {}),
+                _darkButton(Icons.share, l10n.share, () {
+                  Clipboard.setData(ClipboardData(text: state.qrPayload));
+                  cubit.notify(l10n.copied);
+                }),
                 const SizedBox(width: 20),
                 _darkButton(
                   Icons.save,
                   l10n.save,
-                  () => cubit.saveQr(l10n.savedStatus),
+                  () => cubit.saveQr(saved: l10n.savedStatus, failed: l10n.saveFailed),
                 ),
               ],
             ),

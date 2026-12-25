@@ -2,19 +2,14 @@ part of 'my_package_cubit.dart';
 
 @immutable
 sealed class MyPackageState {
-  final String selectedPackageName;
-  final int days;
-  final int hours;
-  final int minutes;
-  final int seconds;
+  final SubscribedPackage? selected;
+  final Duration left;
+  const MyPackageState({this.selected, this.left = Duration.zero});
 
-  const MyPackageState({
-    this.selectedPackageName = 'Semeter Two',
-    this.days = 30,
-    this.hours = 12,
-    this.minutes = 25,
-    this.seconds = 4,
-  });
+  int get days => left.inDays;
+  int get hours => left.inHours % 24;
+  int get minutes => left.inMinutes % 60;
+  int get seconds => left.inSeconds % 60;
 }
 
 final class MyPackageInitial extends MyPackageState {
@@ -22,11 +17,5 @@ final class MyPackageInitial extends MyPackageState {
 }
 
 final class MyPackageUpdated extends MyPackageState {
-  const MyPackageUpdated({
-    required super.selectedPackageName,
-    required super.days,
-    required super.hours,
-    required super.minutes,
-    required super.seconds,
-  });
+  const MyPackageUpdated({super.selected, super.left});
 }

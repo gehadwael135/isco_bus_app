@@ -45,9 +45,12 @@ class AppTheme {
     
     appBarTheme: AppBarTheme(
       
-      backgroundColor: AppColors.white,
-      foregroundColor: AppColors.white,
-      elevation: 3,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      foregroundColor: AppColors.darkBlack,
+      elevation: 0,
       centerTitle: true,
       toolbarHeight: AppSizes.appBarHeight,
 
@@ -58,7 +61,7 @@ class AppTheme {
       ),
 
       iconTheme: const IconThemeData(
-        color: AppColors.white,
+        color: AppColors.darkBlack,
         size: AppSizes.iconM,
       ),
     ),
@@ -340,9 +343,12 @@ class AppTheme {
    
     
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.darkBlack,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      scrolledUnderElevation: 0,
       foregroundColor: AppColors.white,
-      elevation: 3,
+      elevation: 0,
       centerTitle: true,
 
       toolbarHeight: AppSizes.appBarHeight,

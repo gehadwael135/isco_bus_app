@@ -51,6 +51,66 @@ class AppLocalizations {
     return value;
   }
 
+  String get resetNewTitle => tr('resetNewTitle');
+  String get passwordRule => tr('passwordRule');
+  String get passwordMismatch => tr('passwordMismatch');
+  String get accountCreated => tr('accountCreated');
+  String get accountCreatedSub => tr('accountCreatedSub');
+  String get goHome => tr('goHome');
+  String get notificationsTitle => tr('notificationsTitle');
+  String get emptyList => tr('emptyList');
+  String get balance => tr('balance');
+  String get transactions => tr('transactions');
+  String get totalCashback => tr('totalCashback');
+  String get cashbackHint => tr('cashbackHint');
+  String get cityField => tr('cityField');
+  String get universityField => tr('universityField');
+  String get pickupPoint => tr('pickupPoint');
+  String get sendRequest => tr('sendRequest');
+  String get requiredField => tr('requiredField');
+  String get requestSent => tr('requestSent');
+  String get requestSentSub => tr('requestSentSub');
+  String get rideDetails => tr('rideDetails');
+  String get showQr => tr('showQr');
+  String get checkoutTitle => tr('checkoutTitle');
+  String get seatLabel => tr('seatLabel');
+  String get payWallet => tr('payWallet');
+  String get payCard => tr('payCard');
+  String get payCash => tr('payCash');
+  String get payNow => tr('payNow');
+  String get paymentDone => tr('paymentDone');
+  String get paymentDoneSub => tr('paymentDoneSub');
+  String get selectSeatFirst => tr('selectSeatFirst');
+  String get faqQ1 => tr('faqQ1');
+  String get faqA1 => tr('faqA1');
+  String get faqQ2 => tr('faqQ2');
+  String get faqA2 => tr('faqA2');
+  String get faqQ3 => tr('faqQ3');
+  String get faqA3 => tr('faqA3');
+  String get phoneLabel => tr('phoneLabel');
+  String get websiteLabel => tr('websiteLabel');
+  String get copied => tr('copied');
+  String get supervisorTitle => tr('supervisorTitle');
+  String get scannedCount => tr('scannedCount');
+  String get scanQrAction => tr('scanQrAction');
+  String get cameraError => tr('cameraError');
+  String get notSubscribed => tr('notSubscribed');
+  String get requestTomorrow => tr('requestTomorrow');
+  String get subscribeActive => tr('subscribeActive');
+  String get enterFullCode => tr('enterFullCode');
+  String get resend => tr('resend');
+
+  String get userNameRequired => tr('userNameRequired');
+  String get genderRequired => tr('genderRequired');
+  String get cardImageRequired => tr('cardImageRequired');
+  String get savedProfile => tr('savedProfile');
+  String get passwordNeedsServer => tr('passwordNeedsServer');
+  String get saveFailed => tr('saveFailed');
+  String socialUnavailable(String p) => tr('socialUnavailable', {'p': p});
+
+  String get noPackages => tr('noPackages');
+  String get endDate => tr('endDate');
+
   bool get isArabic => locale.languageCode == 'ar';
 
   String accountTypeLabel(String type) {

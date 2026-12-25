@@ -1,44 +1,35 @@
+import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:meta/meta.dart';
+import 'package:isco_bus/core/network/local/package_store.dart';
 
 part 'my_package_state.dart';
 
 class MyPackageCubit extends Cubit<MyPackageState> {
-  MyPackageCubit() : super(MyPackageInitial());
-  final List<String> availablePackages = const [
-    'Semeter Two',
-    'Semeter One',
-    'Summer Package',
-  ];
-
-  String packageLabel(AppLocalizations l10n, String name) {
-    switch (name) {
-      case 'Semeter One':
-        return l10n.semesterOne;
-      case 'Summer Package':
-        return l10n.summerPackage;
-      default:
-        return l10n.semesterTwo;
-    }
+  MyPackageCubit({int? term}) : super(const MyPackageInitial()) {
+    final packages = PackageStore.all();
+    if (packages.isEmpty) return;
+    select(packages.firstWhere((p) => p.term == term, orElse: () => packages.first));
   }
 
-  String startDateFor(AppLocalizations l10n) => l10n.subscriptionStartDateValue;
+  Timer? _timer;
 
-  String cashTextFor(AppLocalizations l10n) => l10n.cashAmount('4750');
+  List<SubscribedPackage> get packages => PackageStore.all();
 
-  String totalTripsTextFor(AppLocalizations l10n) => l10n.totalTripsUnlimited;
-
-  void selectPackage(String packageName) {
-    emit(
-      MyPackageUpdated(
-        selectedPackageName: packageName,
-        days: state.days,
-        hours: state.hours,
-        minutes: state.minutes,
-        seconds: state.seconds,
-      ),
-    );
+  void select(SubscribedPackage package) {
+    _timer?.cancel();
+    _tick(package);
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick(package));
   }
 
+  void _tick(SubscribedPackage package) {
+    final left = package.end.difference(DateTime.now());
+    emit(MyPackageUpdated(selected: package, left: left.isNegative ? Duration.zero : left));
+  }
+
+  @override
+  Future<void> close() {
+    _timer?.cancel();
+    return super.close();
+  }
 }

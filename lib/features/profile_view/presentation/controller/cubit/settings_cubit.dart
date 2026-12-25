@@ -66,7 +66,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Today',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFB71C1C),
-      'busImage': 'assets/images/ايسكوووباص 2.png',
+      'busImage': 'assets/images/isco 2.png',
     },
     {
       'rideId': '518333268',
@@ -90,7 +90,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Sunday/2/2025',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFB71C1C),
-      'busImage': 'assets/images/ايسكوووباص 2.png',
+      'busImage': 'assets/images/isco 2.png',
     },
     {
       'rideId': '328333214',

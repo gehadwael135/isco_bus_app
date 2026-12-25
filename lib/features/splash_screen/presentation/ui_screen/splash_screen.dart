@@ -1,3 +1,7 @@
+import 'package:isco_bus/core/network/local/session.dart';
+import 'package:isco_bus/features/supervisor/presentation/ui_screen/supervisor_home_screen.dart';
+import 'package:isco_bus/features/bottom_navigation/presentation/ui_screen/bottom_navigation_view.dart';
+import 'package:isco_bus/features/login_or_register/presentation/ui_screen/login_or_register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
@@ -28,7 +32,11 @@ void initState() {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const OnboardingScreen(),
+          builder: (context) => Session.isLoggedIn
+              ? (Session.isSupervisor ? const SupervisorHomeScreen() : const BottomNavigationView())
+              : Session.seenOnboarding
+                  ? const LoginOrRegisterScreen()
+                  : const OnboardingScreen(),
         ),
       );
     },

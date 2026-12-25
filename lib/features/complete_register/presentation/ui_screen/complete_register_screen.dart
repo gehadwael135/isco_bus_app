@@ -1,3 +1,6 @@
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/otp_verification/presenation/ui_screen/otp_verification_screen.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
-import 'package:isco_bus/features/bottom_navigation/presentation/ui_screen/bottom_navigation_view.dart';
 import 'package:isco_bus/features/complete_register/presentation/component/column_widget.dart';
 import 'package:isco_bus/features/complete_register/presentation/component/dropdown_widget.dart';
 import 'package:isco_bus/features/complete_register/presentation/controller/cubit/complete_register_cubit.dart';
@@ -162,7 +164,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                       ],
                     ),
                     SizedBox(height: 0.015.h),
-                    if (widget.accountType == "Doctor University") ...[
+                    if (widget.accountType == "Student") ...[
                       DropdownWidget(
                         text: l10n.academicYear,
                         hint: l10n.enterAcademicYear,
@@ -364,15 +366,26 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                       uploadOnTap: () {
                         cubit.pickImagCard();
                       },
-                      registerOnTap: () {
-                        if (_formKey.currentState!.validate()) {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => BottomNavigationView(),
-                            ),
-                          );
+                      registerOnTap: () async {
+                        if (!_formKey.currentState!.validate()) return;
+                        final error = !cubit.selected_1 && !cubit.selected_2
+                            ? l10n.genderRequired
+                            : cubit.cardImage == null ? l10n.cardImageRequired : null;
+                        if (error != null) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+                          return;
                         }
+                        await context.read<ProfileCubit>().update({
+                          'university': selectedUniversity.value ?? '',
+                          'faculty': selectedFaculty.value ?? '',
+                          'year': selectedAcademicYear.value ?? '',
+                          'city': selectedCitiy.value ?? '',
+                          'line': selectedLine.value ?? '',
+                          'street': selectedStreet.value ?? '',
+                          'gender': cubit.selected_1 ? 'male' : 'female',
+                        });
+                        if (!context.mounted) return;
+                        push(context, const OtpVerificationScreen(isNewAccount: true));
                       },
                     ),
                   ],

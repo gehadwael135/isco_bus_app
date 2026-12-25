@@ -1,3 +1,8 @@
+import 'package:isco_bus/core/localization/gender.dart';
+import 'package:isco_bus/core/localization/cubit/locale_cubit.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
@@ -24,6 +29,17 @@ class _PersonalDataState extends State<PersonalData> {
   final TextEditingController newPasswordcontroller = TextEditingController();
   final TextEditingController confirmPasswordcontroller =
       TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final data = context.read<ProfileCubit>().state.data;
+    namecontroller.text = data['name'] ?? '';
+    datecontroller.text = data['birthDate'] ?? '';
+    gendercontroller.text = genderLabel(AppLocalizations(context.read<LocaleCubit>().state), data['gender'] ?? '');
+    phonecontroller.text = data['phone'] ?? '';
+    emailcontroller.text = data['email'] ?? '';
+  }
 
   @override
   void dispose() {
@@ -90,15 +106,12 @@ class _PersonalDataState extends State<PersonalData> {
                   Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      CircleAvatar(
-                        radius: avatarRadius,
-                        backgroundImage: const AssetImage("assets/images/OIP.png"),
-                      ),
+                      ProfileAvatar(radius: avatarRadius),
                       PositionedDirectional(
                         end: 0,
                         bottom: 0,
                         child: GestureDetector(
-                          onTap: () {},
+                          onTap: () => context.read<ProfileCubit>().pickPhoto(),
                           child: CircleAvatar(
                             radius: badgeRadius,
                             backgroundColor:
@@ -172,7 +185,34 @@ class _PersonalDataState extends State<PersonalData> {
                   GrediantButton(
                     width: 0.9.w,
                     height: (0.07.h).clamp(48.0, 60.0),
-                    onTap: () {},
+                    onTap: () async {
+                      final email = emailcontroller.text.trim();
+                      if (email.isNotEmpty && !RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$').hasMatch(email)) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.enterValidEmail)));
+                        return;
+                      }
+                      final current = currentPasswordcontroller.text;
+                      final next = newPasswordcontroller.text;
+                      final confirm = confirmPasswordcontroller.text;
+                      final changingPassword = '$current$next$confirm'.isNotEmpty;
+                      if (changingPassword) {
+                        final error = current.isEmpty
+                            ? l10n.passwordRequired
+                            : next.length < 8
+                                ? l10n.passwordMustBe8
+                                : next != confirm
+                                    ? l10n.passwordsDoNotMatch
+                                    : null;
+                        if (error != null) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+                          return;
+                        }
+                      }
+                      await context.read<ProfileCubit>().update({'name': namecontroller.text.trim(), 'birthDate': datecontroller.text.trim(), 'gender': genderKey(gendercontroller.text.trim()), 'phone': phonecontroller.text.trim(), 'email': emailcontroller.text.trim()});
+                      if (!context.mounted) return;
+                      // TODO(API): change the password
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(changingPassword ? l10n.passwordNeedsServer : l10n.savedProfile)));
+                    },
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                     borderRadius: 30,

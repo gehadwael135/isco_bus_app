@@ -1,3 +1,13 @@
+import 'package:isco_bus/core/widgets/not_subscribed.dart';
+import 'package:isco_bus/features/my_package/presentation/ui_screen/my_packages_screen.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/profile_view/presentation/ui/my_rides_screen.dart';
+import 'package:isco_bus/features/cashback/presentation/ui_screen/cashback_screen.dart';
+import 'package:isco_bus/features/request_city/presentation/ui_screen/request_city_screen.dart';
+import 'package:isco_bus/features/faq/presentation/ui_screen/faq_screen.dart';
+import 'package:isco_bus/features/call_us/presentation/ui_screen/call_us_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -7,7 +17,6 @@ import 'package:isco_bus/core/theme/app_colors.dart';
 import 'package:isco_bus/core/theme/cubit/theme_cubit.dart';
 import 'package:isco_bus/core/widgets/glassify_widget.dart';
 import 'package:isco_bus/features/drive_map/presentation/ui_screen/drive_map_screen.dart';
-import 'package:isco_bus/features/my_package/presentation/ui_screen/my_package_screen.dart';
 import 'package:isco_bus/features/request_line/presentation/ui_screen/request_line_screen.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -69,12 +78,7 @@ class CustomDrawer extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  CircleAvatar(
-                                    radius: avatarRadius,
-                                    backgroundImage: const AssetImage(
-                                      'assets/images/OIP.png',
-                                    ),
-                                  ),
+                                  ProfileAvatar(radius: avatarRadius),
                                   SizedBox(width: 0.03.w),
                                   Expanded(
                                     child: Column(
@@ -83,7 +87,7 @@ class CustomDrawer extends StatelessWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          'Abdelrhman Gamal',
+                                          context.watch<ProfileCubit>().state.name,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
@@ -139,6 +143,10 @@ class CustomDrawer extends StatelessWidget {
                             icon: Icons.map_outlined,
                             title: l10n.driveMap,
                             onTap: () {
+                              if (!isSubscribed) {
+                                showNotSubscribed(context);
+                                return;
+                              }
                                 Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (context) => DriveMapScreen(),
@@ -151,6 +159,10 @@ class CustomDrawer extends StatelessWidget {
                             icon: Icons.add_box_outlined,
                             title: l10n.requestLine,
                             onTap: () {
+                              if (!isSubscribed) {
+                                showNotSubscribed(context);
+                                return;
+                              }
                               Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (context) => RequestLineScreen(),
@@ -172,7 +184,7 @@ class CustomDrawer extends StatelessWidget {
                             onTap: () {
                                 Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => MyPackageScreen(),
+                                  builder: (context) => const MyPackagesScreen(),
                                 ),
                               );
                             },
@@ -181,7 +193,7 @@ class CustomDrawer extends StatelessWidget {
                           DrawerItem(
                             icon: Icons.directions_bus_outlined,
                             title: l10n.trips,
-                            onTap: () {},
+                            onTap: () => push(context, const MyRidesScreen()),
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
@@ -194,13 +206,13 @@ class CustomDrawer extends StatelessWidget {
                           DrawerItem(
                             icon: Icons.local_offer_outlined,
                             title: l10n.cashback,
-                            onTap: () {},
+                            onTap: () => push(context, const CashbackScreen()),
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
                             icon: Icons.location_city_outlined,
                             title: l10n.requestCity,
-                            onTap: () {},
+                            onTap: () => push(context, const RequestCityScreen()),
                             selectedIndex: selectedIndex,
                           ),
                           DrawerItem(
@@ -212,7 +224,7 @@ class CustomDrawer extends StatelessWidget {
                           DrawerItem(
                             icon: Icons.help_outline,
                             title: l10n.faqs,
-                            onTap: () {},
+                            onTap: () => push(context, const FaqScreen()),
                             selectedIndex: selectedIndex,
                           ),
                         ],
@@ -220,7 +232,9 @@ class CustomDrawer extends StatelessWidget {
                     ),
                     SizedBox(height: 0.015.h),
                     Center(
-                      child: Container(
+                      child: GestureDetector(
+                        onTap: () => push(context, const CallUsScreen()),
+                        child: Container(
                         width: callCardWidth,
                         padding: EdgeInsets.symmetric(
                           horizontal: 0.035.w,
@@ -273,7 +287,7 @@ class CustomDrawer extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ),
+                      )),
                     ),
                     SizedBox(height: 0.02.h),
                     Padding(

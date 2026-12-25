@@ -27,7 +27,7 @@ class OnboardingModel {
 
 List<OnboardingModel> onboardingData(AppLocalizations l10n) => [
       OnboardingModel(
-        image: "assets/images/تصميم-الأحمر 1.png",
+        image: "assets/images/red1.png",
         title: l10n.onboarding1Title,
         secondTitle: l10n.onboarding1SecondTitle,
         highlightedText: l10n.onboarding1Highlight,
@@ -37,7 +37,7 @@ List<OnboardingModel> onboardingData(AppLocalizations l10n) => [
         underlineImageSize: 0.19,
       ),
       OnboardingModel(
-        image: "assets/images/تصميم-دهبي 1.png",
+        image: "assets/images/gold 1.png",
         title: l10n.onboarding2Title,
         secondTitle: l10n.onboarding2SecondTitle,
         highlightedText: l10n.onboarding2Highlight,
@@ -47,7 +47,7 @@ List<OnboardingModel> onboardingData(AppLocalizations l10n) => [
         underlineImageSize: 0.4,
       ),
       OnboardingModel(
-        image: "assets/images/رمادي 1.png",
+        image: "assets/images/gray 1.png",
         title: l10n.onboarding3Title,
         secondTitle: l10n.onboarding3SecondTitle,
         highlightedText: l10n.onboarding3Highlight,

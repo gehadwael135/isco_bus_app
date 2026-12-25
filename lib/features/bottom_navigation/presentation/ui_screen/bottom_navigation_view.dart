@@ -1,3 +1,4 @@
+import 'package:isco_bus/core/widgets/not_subscribed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
@@ -42,6 +43,8 @@ class BottomNavigationView extends StatelessWidget {
                     onItemTap: (index) {
                       if (index == 0) {
                         cubit.toggleDrawer();
+                      } else if (index == 3 && !isSubscribed) {
+                        showNotSubscribed(context);
                       } else {
                         cubit.changeIndex(index);
                       }
@@ -68,6 +71,10 @@ class BottomNavigationView extends StatelessWidget {
        selectedIndex: state.currentIndex,
       onClose: cubit.closeDrawer,
       onItemTap: (index) {
+        if (index == 3 && !isSubscribed) {
+          showNotSubscribed(context);
+          return;
+        }
         cubit.changeIndex(index);
       },
     ),

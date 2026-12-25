@@ -1,3 +1,7 @@
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/my_package/presentation/component/package_labels.dart';
+import 'package:isco_bus/features/my_package/presentation/ui_screen/my_packages_screen.dart';
+import 'package:isco_bus/features/subscribe_now/presentation/ui_screen/subscribe_now_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -9,7 +13,8 @@ import 'package:isco_bus/features/my_package/presentation/component/subscription
 import 'package:isco_bus/features/my_package/presentation/controller/cubit/my_package_cubit.dart';
 
 class MyPackageScreen extends StatelessWidget {
-  const MyPackageScreen({super.key});
+  const MyPackageScreen({super.key, this.term});
+  final int? term;
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +23,14 @@ class MyPackageScreen extends StatelessWidget {
     final l10n = context.l10n;
 
     return BlocProvider(
-      create: (context) => MyPackageCubit(),
+      create: (context) => MyPackageCubit(term: term),
       child: Scaffold(
         backgroundColor: scheme.surface,
         body: BlocBuilder<MyPackageCubit, MyPackageState>(
           builder: (context, state) {
             final cubit = context.read<MyPackageCubit>();
+            final package = state.selected;
+            if (package == null) return const MyPackagesScreen();
 
             return SafeArea(
               bottom: false,
@@ -84,16 +91,13 @@ class MyPackageScreen extends StatelessWidget {
                                   children: [
                                     SizedBox(height: 0.015.h),
                                     ActivePackageCard(
-                                      packageName: cubit.packageLabel(
-                                        l10n,
-                                        state.selectedPackageName,
-                                      ),
+                                      packageName: termLabel(l10n, package.term),
                                       onDropdownTap: () =>
                                           showPackagePickerSheet(
                                         context,
                                         cubit,
                                       ),
-                                      onSubscribeAddTap: () {},
+                                      onSubscribeAddTap: () => push(context, SubscribeNowScreen()),
                                     ),
                                     SizedBox(height: 0.018.h),
                                     SubscriptionCountdownSection(
@@ -104,10 +108,12 @@ class MyPackageScreen extends StatelessWidget {
                                     ),
                                     SizedBox(height: 0.018.h),
                                     PackageDetailsCard(
-                                      startDate: cubit.startDateFor(l10n),
-                                      cashText: cubit.cashTextFor(l10n),
-                                      totalTripsText:
-                                          cubit.totalTripsTextFor(l10n),
+                                      startDate: dateLabel(package.start),
+                                        endDateText: '${l10n.endDate}: ${dateLabel(package.end)}',
+                                        cashText: l10n.cashAmount('4750'),
+                                        methodText: [l10n.payWallet, l10n.payCard, l10n.payCash][package.method],
+                                        totalTripsText: l10n.totalTripsUnlimited,
+                                        seatText: '${l10n.seatLabel}: ${package.seat}',
                                     ),
                                   ],
                                 ),
@@ -158,12 +164,12 @@ class MyPackageScreen extends StatelessWidget {
                       ),
                 ),
                 SizedBox(height: 0.012.h),
-                ...cubit.availablePackages.map((pkg) {
+                ...cubit.packages.map((pkg) {
                   final bool isSelected =
-                      cubit.state.selectedPackageName == pkg;
+                      cubit.state.selected?.term == pkg.term;
                   return ListTile(
                     title: Text(
-                      cubit.packageLabel(l10n, pkg),
+                      termLabel(l10n, pkg.term),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -179,7 +185,7 @@ class MyPackageScreen extends StatelessWidget {
                           )
                         : null,
                     onTap: () {
-                      cubit.selectPackage(pkg);
+                      cubit.select(pkg);
                       Navigator.pop(sheetContext);
                     },
                   );

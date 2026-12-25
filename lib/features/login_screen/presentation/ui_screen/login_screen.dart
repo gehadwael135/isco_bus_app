@@ -1,3 +1,7 @@
+import 'package:isco_bus/core/network/local/session.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/features/social_auth/presentation/component/social_sign_in.dart';
+import 'package:isco_bus/features/supervisor/presentation/ui_screen/supervisor_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -176,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     return l10n.passwordRequired;
                                   }
 
-                                  if (value.length != 8) {
+                                  if (value.length < 8) {
                                     return l10n.passwordMustBe8;
                                   }
 
@@ -241,14 +245,25 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ],
                                   begin: Alignment.centerLeft,
                                   end: Alignment.centerRight,
-                                  onTap: () {
+                                  onTap: () async {
                                     if (_formKey.currentState!.validate()) {
-                                      Navigator.pushReplacement(
+                                      final input = emailController.text.trim();
+                                      // TODO(API): take the role and the profile from the login response
+                                      final supervisor = input.toLowerCase() == 'supervisor';
+                                      await Session.login(role: supervisor ? 'supervisor' : 'user');
+                                      if (!context.mounted) return;
+                                      if (input.contains('@')) {
+                                        await context.read<ProfileCubit>().update({'email': input});
+                                      }
+                                      if (!context.mounted) return;
+                                      Navigator.pushAndRemoveUntil(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) =>
-                                              const BottomNavigationView(),
+                                          builder: (context) => supervisor
+                                              ? const SupervisorHomeScreen()
+                                              : const BottomNavigationView(),
                                         ),
+                                        (route) => false,
                                       );
                                     }
                                   },
@@ -304,7 +319,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   SmallContainer(
-                                    onTap: () {},
+                                    onTap: () => socialSignIn(context, 'Google'),
                                     width: (0.18.w).clamp(56.0, 80.0),
                                     height: (0.06.h).clamp(44.0, 56.0),
                                     child: const Icon(
@@ -314,7 +329,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                   SizedBox(width: 0.035.w),
                                   SmallContainer(
-                                    onTap: () {},
+                                    onTap: () => socialSignIn(context, 'Facebook'),
                                     width: (0.18.w).clamp(56.0, 80.0),
                                     height: (0.06.h).clamp(44.0, 56.0),
                                     child: const Icon(
@@ -324,7 +339,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                   SizedBox(width: 0.035.w),
                                   SmallContainer(
-                                    onTap: () {},
+                                    onTap: () => socialSignIn(context, 'Apple'),
                                     width: (0.18.w).clamp(56.0, 80.0),
                                     height: (0.06.h).clamp(44.0, 56.0),
                                     child: const Icon(

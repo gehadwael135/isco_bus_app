@@ -1,4 +1,6 @@
-import 'dart:io';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/features/social_auth/presentation/component/social_sign_in.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -149,23 +151,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                         color: Theme.of(context).colorScheme.surface,
                                         shape: BoxShape.circle,
                                       ),
-                                      child: CircleAvatar(
-                                        radius: 0.12.w,
-                                        backgroundImage:
-                                            cubit.profileImage != null
-                                                ? FileImage(
-                                                    File(
-                                                      cubit.profileImage!.path,
-                                                    ),
-                                                  )
-                                                : const AssetImage(
-                                                    "assets/images/OIP.png",
-                                                  ) as ImageProvider,
-                                      ),
+                                      child: ProfileAvatar(radius: 0.12.w),
                                     ),
                                     GestureDetector(
                                       onTap: () {
-                                        cubit.pickImageProfile();
+                                        context.read<ProfileCubit>().pickPhoto();
                                       },
                                       child: CircleAvatar(
                                         radius: 0.042.w,
@@ -186,6 +176,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                                 horizontal: 0.08.w,
                                 hintText: l10n.userName,
                                 controller: userNameController,
+                                validator: (value) => (value ?? '').trim().isEmpty ? l10n.userNameRequired : null,
                                 keyboardType: TextInputType.name,
                               ),
                               SizedBox(height: 0.02.h),
@@ -238,7 +229,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         if (value == null || value.isEmpty) {
                           return l10n.passwordRequired;
                         }
-                        if (value.length != 8) {
+                        if (value.length < 8) {
                           return l10n.passwordMustBe8;
                         }
                         return null;
@@ -292,8 +283,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       ],
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
-                      onTap: () {
+                      onTap: () async {
                         if (_formKey.currentState!.validate()) {
+                          await context.read<ProfileCubit>().update({
+                            'name': userNameController.text.trim(),
+                            'email': emailController.text.trim(),
+                            'phone': phoneNumberController.text.trim(),
+                            'accountType': widget.accountType.trim(),
+                          });
+                          if (!context.mounted) return;
                           final type = widget.accountType.trim();
                           if (type == "Student") {
                             Navigator.push(
@@ -365,21 +363,21 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SmallContainer(
-                          onTap: () {},
+                          onTap: () => socialSignIn(context, 'Google'),
                           width: 0.18.w,
                           height: 0.06.h,
                           child: const Icon(Icons.g_mobiledata_rounded, size: 35),
                         ),
                         SizedBox(width: 0.04.w),
                         SmallContainer(
-                          onTap: () {},
+                          onTap: () => socialSignIn(context, 'Facebook'),
                           width: 0.18.w,
                           height: 0.06.h,
                           child: const Icon(Icons.facebook, size: 25),
                         ),
                         SizedBox(width: 0.04.w),
                         SmallContainer(
-                          onTap: () {},
+                          onTap: () => socialSignIn(context, 'Apple'),
                           width: 0.18.w,
                           height: 0.06.h,
                           child: const Icon(Icons.apple, size: 25),

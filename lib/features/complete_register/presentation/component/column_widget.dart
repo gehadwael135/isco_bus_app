@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -47,8 +48,13 @@ class ColumnWidget extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: image != null
-                      ? Image.file(
-                          image!,
+                      ? kIsWeb
+                      ? Image.network(image!.path,
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.file(image!,
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,

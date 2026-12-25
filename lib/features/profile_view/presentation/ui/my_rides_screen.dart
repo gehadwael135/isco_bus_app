@@ -1,3 +1,5 @@
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/profile_view/presentation/ui/ride_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -28,14 +30,6 @@ class MyRidesScreen extends StatelessWidget {
               size: (0.05.w).clamp(18.0, 24.0),
             ),
             onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            l10n.myRide,
-            style: textTheme.titleLarge!.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-              fontSize: (0.045.w).clamp(16.0, 21.0),
-              fontWeight: FontWeight.bold,
-            ),
           ),
         ),
         body: BlocConsumer<SettingsCubit, SettingsState>(
@@ -107,7 +101,7 @@ class MyRidesScreen extends StatelessWidget {
                                 statusColor: ride['statusColor'],
                                 busImage: ride['busImage'],
                                 isToday: isToday,
-                                onTap: () {},
+                                onTap: () => push(context, RideDetailsScreen(ride: ride)),
                               );
                             },
                           ),

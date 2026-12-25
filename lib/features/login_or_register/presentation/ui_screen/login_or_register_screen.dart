@@ -61,7 +61,7 @@ class LoginOrRegisterScreen extends StatelessWidget {
                 children: [
                   Positioned.fill(
                     child: Image.asset(
-                      "assets/images/باص-700 2.png",
+                      "assets/images/bus-700 2.png",
                       fit: BoxFit.cover,
                       alignment: Alignment.bottomCenter,
                     ),

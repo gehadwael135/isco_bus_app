@@ -1,3 +1,16 @@
+import 'package:isco_bus/core/widgets/not_subscribed.dart';
+import 'dart:ui';
+
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/bottom_navigation/presentation/controller/cubit/bottom_navigation_cubit.dart';
+import 'package:isco_bus/features/notifications/presentation/ui_screen/notifications_screen.dart';
+import 'package:isco_bus/features/drive_map/presentation/ui_screen/drive_map_screen.dart';
+import 'package:isco_bus/features/request_line/presentation/ui_screen/request_line_screen.dart';
+import 'package:isco_bus/features/qr_view/presentation/ui/qr_view_screen.dart';
+import 'package:isco_bus/features/qr_view/presentation/controller/cubit/qr_code_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/theme/app_colors.dart';
@@ -81,7 +94,7 @@ class HomeScreen extends StatelessWidget {
                                               : imgH * 0.95,
                                           width: imgW,
                                           child: Image.asset(
-                                            "assets/images/باصص 1.png",
+                                            "assets/images/bus 1.png",
                                             fit: BoxFit.contain,
                                           ),
                                         ),
@@ -116,7 +129,7 @@ class HomeScreen extends StatelessWidget {
                                     fit: BoxFit.scaleDown,
                                     alignment: AlignmentDirectional.centerStart,
                                     child: Text(
-                                      l10n.noSubscribe,
+                                      isSubscribed ? l10n.subscribeActive : l10n.noSubscribe,
                                       maxLines: 1,
                                       style: theme.textTheme.titleMedium!
                                           .copyWith(
@@ -186,6 +199,7 @@ class HomeScreen extends StatelessWidget {
                                   "assets/images/location-location-pin-location-icon-transparent-free-png 1.png",
                                   l10n.driveMap,
                                   compact,
+                                  () => isSubscribed ? push(context, DriveMapScreen()) : showNotSubscribed(context),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -195,6 +209,7 @@ class HomeScreen extends StatelessWidget {
                                   "assets/images/opop 1.png",
                                   l10n.myQrCode,
                                   compact,
+                                  () => isSubscribed ? push(context, const QrViewScreen(initialMode: QrScreenMode.todayQr)) : showNotSubscribed(context),
                                 ),
                               ),
                             ],
@@ -208,7 +223,7 @@ class HomeScreen extends StatelessWidget {
                               onTap: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
-                                    builder: (context) => SubscribeNowScreen(),
+                                    builder: (context) => isSubscribed ? RequestLineScreen() : SubscribeNowScreen(),
                                   ),
                                 );
                               },
@@ -221,7 +236,7 @@ class HomeScreen extends StatelessWidget {
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
                                     child: Text(
-                                      l10n.subscribeNow,
+                                      isSubscribed ? l10n.requestTomorrow : l10n.subscribeNow,
                                       maxLines: 1,
                                       style: theme.textTheme.titleMedium!
                                           .copyWith(
@@ -257,7 +272,7 @@ class HomeScreen extends StatelessWidget {
         Expanded(
           child: InkWell(
             borderRadius: BorderRadius.circular(27),
-            onTap: () {},
+            onTap: () => context.read<BottomNavigationCubit>().changeIndex(4),
             child: Container(
               height: boxH,
               padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -267,14 +282,11 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: compact ? 15 : 19,
-                    backgroundImage: const AssetImage("assets/images/OIP.png"),
-                  ),
+                  ProfileAvatar(radius: compact ? 15 : 19),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      "Gehad Wael",
+                      context.watch<ProfileCubit>().state.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyLarge!.copyWith(
@@ -291,7 +303,7 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(width: 12),
         InkWell(
           borderRadius: BorderRadius.circular(27),
-          onTap: () {},
+          onTap: () => push(context, const NotificationsScreen()),
           child: Container(
             width: boxH,
             height: boxH,
@@ -418,6 +430,7 @@ class HomeScreen extends StatelessWidget {
     String icon,
     String label,
     bool compact,
+    VoidCallback onTap,
   ) {
     final theme = Theme.of(context);
     return GrediantButton(
@@ -427,7 +440,7 @@ class HomeScreen extends StatelessWidget {
       colors: const [AppColors.darkGray, AppColors.darkBlack],
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
-      onTap: () {},
+      onTap: onTap,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

@@ -8,7 +8,11 @@ class PackageDetailsCard extends StatelessWidget {
     required this.startDate,
     required this.cashText,
     required this.totalTripsText,
+    required this.endDateText,
+    required this.methodText,
+    required this.seatText,
   });
+  final String endDateText, methodText, seatText;
 
   final String startDate;
   final String cashText;
@@ -64,6 +68,7 @@ class PackageDetailsCard extends StatelessWidget {
               style: _titleStyle(context),
             ),
             subtitle: startDate,
+            extra: endDateText,
           ),
           _divider(),
 
@@ -84,6 +89,7 @@ class PackageDetailsCard extends StatelessWidget {
               ),
             ),
             title: _labelValue(context, cashText),
+            extra: methodText,
           ),
           _divider(),
 
@@ -104,6 +110,7 @@ class PackageDetailsCard extends StatelessWidget {
               ),
             ),
             title: _labelValue(context, totalTripsText),
+            extra: seatText,
           ),
         ],
       ),
@@ -145,13 +152,15 @@ class PackageDetailsCard extends StatelessWidget {
       );
 }
 
-class _DetailRow extends StatelessWidget {
+class _DetailRow extends StatefulWidget {
   const _DetailRow({
     required this.leading,
     required this.title,
     required this.iconBox,
     this.subtitle,
+    required this.extra,
   });
+  final String extra;
 
   final Widget leading;
   final Widget title;
@@ -159,8 +168,18 @@ class _DetailRow extends StatelessWidget {
   final String? subtitle;
 
   @override
+  State<_DetailRow> createState() => _DetailRowState();
+}
+
+class _DetailRowState extends State<_DetailRow> {
+  bool _open = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Padding(
+    final _DetailRow(:leading, :title, :iconBox, :subtitle, :extra) = widget;
+    return InkWell(
+      onTap: () => setState(() => _open = !_open),
+      child: Padding(
       padding: EdgeInsets.symmetric(vertical: 0.004.h),
       child: Row(
         children: [
@@ -175,12 +194,13 @@ class _DetailRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 title,
+                if (_open) Text(extra, style: TextStyle(color: Colors.grey.shade400, fontSize: 12)),
                 if (subtitle != null) ...[
                   SizedBox(height: 0.003.h),
                   Padding(
                     padding: EdgeInsets.only(left: 0.0.w),
                     child: Text(
-                      subtitle!,
+                      subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -194,12 +214,13 @@ class _DetailRow extends StatelessWidget {
             ),
           ),
           Icon(
-            Icons.keyboard_arrow_down,
+            _open ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
             size: (0.05.w).clamp(18.0, 24.0),
             color: Theme.of(context).colorScheme.onPrimary,
           ),
         ],
       ),
+    ),
     );
   }
 }

@@ -1,3 +1,7 @@
+import 'package:isco_bus/core/network/local/session.dart';
+import 'package:isco_bus/features/login_or_register/presentation/ui_screen/login_or_register_screen.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -53,16 +57,12 @@ class ProfileViewScreen extends StatelessWidget {
                         Stack(
                           clipBehavior: Clip.none,
                           children: [
-                            CircleAvatar(
-                              radius: avatarRadius,
-                              backgroundImage:
-                                  const AssetImage("assets/images/OIP.png"),
-                            ),
+                            ProfileAvatar(radius: avatarRadius),
                             PositionedDirectional(
                               end: 0,
                               bottom: 0,
                               child: GestureDetector(
-                                onTap: () {},
+                                onTap: () => context.read<ProfileCubit>().pickPhoto(),
                                 child: CircleAvatar(
                                   radius: badgeRadius,
                                   backgroundColor:
@@ -79,7 +79,7 @@ class ProfileViewScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 0.014.h),
                         Text(
-                          "Gehad Wael",
+                          context.watch<ProfileCubit>().state.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: textTheme.bodyLarge!.copyWith(
@@ -89,7 +89,7 @@ class ProfileViewScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 0.003.h),
                         Text(
-                          "bgamaal590@gmail.com",
+                          context.watch<ProfileCubit>().state.email,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: textTheme.bodySmall!.copyWith(
@@ -200,7 +200,7 @@ class ProfileViewScreen extends StatelessWidget {
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(10),
                                         child: Image.asset(
-                                          "assets/images/ايسكوووباص 1.png",
+                                          "assets/images/isco 1.png",
                                           width: (0.2.w).clamp(64.0, 96.0),
                                           height: (0.085.h).clamp(54.0, 78.0),
                                           fit: BoxFit.cover,
@@ -368,6 +368,8 @@ class ProfileViewScreen extends StatelessWidget {
   }
 
   void showDeleteAccountSheet(BuildContext context, SettingsCubit cubit) {
+    // the sheet builder below has its own context that dies with the sheet
+    final pageContext = context;
     showModalBottomSheet(
       showDragHandle: false,
       context: context,
@@ -472,8 +474,8 @@ class ProfileViewScreen extends StatelessWidget {
                         width: double.infinity,
                         height: (0.065.h).clamp(46.0, 58.0),
                         onTap: () {
-                          Navigator.pop(context);
-                          showDeleteConfirmationDialog(context, cubit);
+                          Navigator.pop(sheetContext);
+                          showDeleteConfirmationDialog(pageContext, cubit);
                         },
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
@@ -624,7 +626,12 @@ class ProfileViewScreen extends StatelessWidget {
                           child: GrediantButton(
                             height: (0.055.h).clamp(40.0, 52.0),
                             onTap: () {
-                              Navigator.pop(dialogContext);
+                              context.read<ProfileCubit>().clear();
+                              Session.logout();
+                              Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+                                MaterialPageRoute(builder: (_) => const LoginOrRegisterScreen()),
+                                (route) => false,
+                              );
                             },
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,
@@ -741,7 +748,11 @@ class ProfileViewScreen extends StatelessWidget {
                           child: GrediantButton(
                             height: (0.055.h).clamp(40.0, 52.0),
                             onTap: () {
-                              Navigator.pop(dialogContext);
+                              Session.logout();
+                              Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+                                MaterialPageRoute(builder: (_) => const LoginOrRegisterScreen()),
+                                (route) => false,
+                              );
                             },
                             begin: Alignment.centerLeft,
                             end: Alignment.centerRight,

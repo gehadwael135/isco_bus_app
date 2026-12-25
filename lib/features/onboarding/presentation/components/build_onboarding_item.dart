@@ -1,3 +1,4 @@
+import 'package:isco_bus/core/network/local/session.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
@@ -45,6 +46,7 @@ Widget buildOnboardingItem(
                         ),
                   CustomTextbutton(
                     onPressed: () {
+                      Session.finishOnboarding();
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
@@ -156,6 +158,7 @@ Widget buildOnboardingItem(
                 child: CustomButton(
                   onPressed: () {
                     if (index == slides.length - 1) {
+                      Session.finishOnboarding();
                       Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(

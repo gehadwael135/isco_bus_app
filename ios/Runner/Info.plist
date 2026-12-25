@@ -2,6 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Used to save your trip QR code.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera is used to scan trip QR codes and take card photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to upload your profile and card images.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array><string>tel</string><string>https</string></array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

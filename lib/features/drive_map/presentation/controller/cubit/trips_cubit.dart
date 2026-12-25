@@ -12,7 +12,7 @@ class TripsCubit extends Cubit<TripsState> {
       'name': 'Bus 1',
       'driver': 'Mohamed Ali',
       'code': '45',
-      'image': 'assets/images/ايسكوووباص 1.png',
+      'image': 'assets/images/isco 1.png',
     },
     {
       'name': 'Bus 2',
@@ -30,7 +30,7 @@ class TripsCubit extends Cubit<TripsState> {
       'name': 'Bus 4',
       'driver': 'Kareem Adel',
       'code': '78',
-      'image': 'assets/images/ايسكوووباص 1.png',
+      'image': 'assets/images/isco 1.png',
     },
   ];
 

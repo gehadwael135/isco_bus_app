@@ -1,3 +1,8 @@
+import 'package:isco_bus/core/localization/gender.dart';
+import 'package:isco_bus/core/localization/cubit/locale_cubit.dart';
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/features/profile_view/presentation/component/profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
@@ -24,6 +29,23 @@ class _RevewAccountState extends State<RevewAccount> {
   final TextEditingController citycontroller1 = TextEditingController();
   final TextEditingController linecontroller1 = TextEditingController();
   final TextEditingController streetcontroller1 = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final data = context.read<ProfileCubit>().state.data;
+    namecontroller1.text = data['name'] ?? '';
+    datecontroller1.text = data['birthDate'] ?? '';
+    gendercontroller1.text = genderLabel(AppLocalizations(context.read<LocaleCubit>().state), data['gender'] ?? '');
+    phonecontroller1.text = data['phone'] ?? '';
+    emailcontroller1.text = data['email'] ?? '';
+    unicontroller1.text = data['university'] ?? '';
+    faccontroller1.text = data['faculty'] ?? '';
+    acadimcontroller1.text = data['year'] ?? '';
+    citycontroller1.text = data['city'] ?? '';
+    linecontroller1.text = data['line'] ?? '';
+    streetcontroller1.text = data['street'] ?? '';
+  }
 
   @override
   void dispose() {
@@ -89,10 +111,7 @@ class _RevewAccountState extends State<RevewAccount> {
                     ),
                   ),
                   SizedBox(height: 0.02.h),
-                  CircleAvatar(
-                    radius: avatarRadius,
-                    backgroundImage: const AssetImage("assets/images/OIP.png"),
-                  ),
+                  ProfileAvatar(radius: avatarRadius),
                   SizedBox(height: 0.02.h),
                   PersonDataWidget(
                     text: l10n.fullName,
@@ -163,7 +182,16 @@ class _RevewAccountState extends State<RevewAccount> {
                   GrediantButton(
                     width: 0.9.w,
                     height: (0.07.h).clamp(48.0, 60.0),
-                    onTap: () {},
+                    onTap: () async {
+                      final email = emailcontroller1.text.trim();
+                      if (email.isNotEmpty && !RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$').hasMatch(email)) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.enterValidEmail)));
+                        return;
+                      }
+                      await context.read<ProfileCubit>().update({'name': namecontroller1.text.trim(), 'birthDate': datecontroller1.text.trim(), 'gender': genderKey(gendercontroller1.text.trim()), 'phone': phonecontroller1.text.trim(), 'email': emailcontroller1.text.trim(), 'university': unicontroller1.text.trim(), 'faculty': faccontroller1.text.trim(), 'year': acadimcontroller1.text.trim(), 'city': citycontroller1.text.trim(), 'line': linecontroller1.text.trim(), 'street': streetcontroller1.text.trim()});
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.savedProfile)));
+                    },
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                     borderRadius: 30,

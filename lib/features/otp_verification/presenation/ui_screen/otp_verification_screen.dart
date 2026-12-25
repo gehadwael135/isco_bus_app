@@ -1,3 +1,10 @@
+import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
+import 'package:isco_bus/core/network/local/session.dart';
+import 'package:isco_bus/features/register_success/presentation/ui_screen/account_created_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:isco_bus/features/otp_verification/presenation/controller/cubit/otp_cubit.dart';
+import 'package:isco_bus/core/widgets/go_home.dart';
+import 'package:isco_bus/features/reset_password/presentation/ui_screen/reset_password_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
@@ -7,7 +14,8 @@ import 'package:isco_bus/core/widgets/grediant_button.dart';
 import 'package:isco_bus/core/widgets/static_widget.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
-  const OtpVerificationScreen({super.key});
+  const OtpVerificationScreen({super.key, this.isNewAccount = false});
+  final bool isNewAccount;
 
   @override
   State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
@@ -87,7 +95,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 0.06.w),
                     child: Text(
-                      l10n.otpCheckEmail('www.iscobus@gmail.com'),
+                      l10n.otpCheckEmail(context.read<ProfileCubit>().state.email),
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w400,
@@ -133,7 +141,25 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                     borderRadius: 16,
-                    onTap: () {},
+                    onTap: () async {
+                      final code = otpController1.text + otpController2.text + otpController3.text + otpController4.text;
+                      if (code.length != 4) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.enterFullCode)));
+                        return;
+                      }
+                      // TODO(API): verify the code
+                      if (!widget.isNewAccount) {
+                        push(context, const ResetPasswordScreen());
+                        return;
+                      }
+                      await Session.login();
+                      if (!context.mounted) return;
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (_) => const AccountCreatedScreen()),
+                        (route) => false,
+                      );
+                    },
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
@@ -147,16 +173,18 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                   SizedBox(height: 0.01.h),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 0.05.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Flexible(
+                    child: BlocProvider(
+                          create: (_) => OtpCubit()..startTimer(),
+                          child: BlocBuilder<OtpCubit, OtpState>(
+                            builder: (context, state) => Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [Flexible(
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: context.read<OtpCubit>().resend,
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                l10n.resendCodeTo,
+                                l10n.resend,
                                 textAlign: TextAlign.center,
                                 style: textTheme.bodyMedium!.copyWith(
                                   fontWeight: FontWeight.w400,
@@ -167,15 +195,17 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ),
                         ),
                         Text(
-                          "01:26",
+                          '${(state.seconds ~/ 60).toString().padLeft(2, '0')}:${(state.seconds % 60).toString().padLeft(2, '0')}',
                           textAlign: TextAlign.center,
                           style: textTheme.bodyMedium!.copyWith(
                             fontWeight: FontWeight.w400,
                             color: AppColors.thirdGray,
                           ),
                         ),
-                      ],
-                    ),
+                              ],
+                            ),
+                          ),
+                        ),
                   ),
                   SizedBox(height: 0.12.h),
                   Padding(
