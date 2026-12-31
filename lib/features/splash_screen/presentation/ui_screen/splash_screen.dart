@@ -64,7 +64,7 @@ void initState() {
             Spacer(),
             Center(
               child: Image.asset(
-                'assets/images/IS 1.png',
+                'assets/images/is_logo.png',
                 width: 0.8.w,
                 height: 0.6.h,
               ),
@@ -72,7 +72,7 @@ void initState() {
 
             Center(
               child: Image.asset(
-                'assets/images/ISCOBUS 1.png',
+                'assets/images/isco_bus_wordmark.png',
                 width: 0.45.w,
                 height: 0.23.h,
               ),

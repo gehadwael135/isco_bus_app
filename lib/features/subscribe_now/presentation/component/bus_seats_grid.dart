@@ -22,7 +22,7 @@ class BusSeatsGrid extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(left: 0.04.w, bottom: 0.015.h),
          
-          child: SizedBox(width:0.07.w,height: 0.07.h,child:  Image.asset("assets/images/Group.png",fit: BoxFit.contain,)),
+          child: SizedBox(width:0.07.w,height: 0.07.h,child:  Image.asset("assets/images/bus_seat.png",fit: BoxFit.contain,)),
         ),
         GridView.builder(
           shrinkWrap: true,

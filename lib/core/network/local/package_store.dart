@@ -8,7 +8,6 @@ class SubscribedPackage {
   final int method; 
   final DateTime start;
 
-  
   DateTime get end => start.add(Duration(days: term == 2 ? 60 : 120));
 
   Map<String, dynamic> toJson() => {'term': term, 'seat': seat, 'method': method, 'start': start.toIso8601String()};
@@ -22,14 +21,20 @@ class SubscribedPackage {
 }
 
 class PackageStore {
+  static String get _key {
+    final raw = CacheHelper.getCacheData(key: 'profile');
+    final profile = raw is String ? jsonDecode(raw) : const {};
+    return 'packages:${profile['email'] ?? profile['phone'] ?? profile['name'] ?? ''}';
+  }
+
   static List<SubscribedPackage> all() {
-    final raw = CacheHelper.getCacheData(key: 'packages');
+    final raw = CacheHelper.getCacheData(key: _key) ?? CacheHelper.getCacheData(key: 'packages');
     if (raw is! String) return [];
     return [for (final item in jsonDecode(raw)) SubscribedPackage.fromJson(item)];
   }
 
   static Future<void> add(SubscribedPackage package) async {
     final list = [...all().where((p) => p.term != package.term), package];
-    await CacheHelper.saveCacheData(key: 'packages', value: jsonEncode([for (final p in list) p.toJson()]));
+    await CacheHelper.saveCacheData(key: _key, value: jsonEncode([for (final p in list) p.toJson()]));
   }
 }

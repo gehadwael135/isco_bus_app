@@ -6,8 +6,6 @@ enum QrScreenMode {
   todayQr,
   scanHistory,
   qrDetail,
-  payment,
-  reviewScan,
   scanDone,
   qrCreated,
 }
@@ -18,12 +16,16 @@ sealed class QrCodeState {
   final String qrPayload;
   final String codeNumber;
   final String statusMessage;
+  final String userName;
+  final String accountType;
 
   const QrCodeState({
     this.mode = QrScreenMode.oneWayCard,
     this.qrPayload = 'ISCOBUS-TRIP-01-ONEWAY',
     this.codeNumber = '******123',
     this.statusMessage = '',
+    this.userName = '',
+    this.accountType = 'Student',
   });
 }
 
@@ -37,5 +39,7 @@ final class QrCodeUpdated extends QrCodeState {
     required super.qrPayload,
     required super.codeNumber,
     super.statusMessage = '',
+    super.userName,
+    super.accountType,
   });
 }

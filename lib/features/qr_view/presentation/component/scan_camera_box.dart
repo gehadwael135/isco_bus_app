@@ -37,9 +37,20 @@ class _ScanCameraBoxState extends State<ScanCameraBox> {
                 if (_done || code == null) return;
                 _done = true;
                 widget.onCode(code);
+                Future.delayed(const Duration(seconds: 3), () => _done = false);
               },
               errorBuilder: (context, error) => Center(
                 child: Text(context.l10n.cameraError, textAlign: TextAlign.center),
+              ),
+            ),
+            Positioned(
+              top: 16,
+              left: 24,
+              right: 24,
+              child: Text(
+                context.l10n.paymentScanHint,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 12, shadows: [Shadow(blurRadius: 6)]),
               ),
             ),
             Container(height: 3, width: 220, color: Colors.red),

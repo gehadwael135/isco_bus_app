@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 0.5.h,
                         child: Image.asset(
-                          "assets/images/Union.png",
+                          "assets/images/wave_lines.png",
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -93,7 +93,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.03.h),
 
-                              
                               Padding(
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.06.w),
@@ -116,7 +115,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.02.h),
 
-                             
                               Padding(
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.06.w),
@@ -135,7 +133,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.045.h),
 
-                             
                               CustomTextField(
                                 hintText:
                                     l10n.enterEmailUsernamePhone,
@@ -171,7 +168,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.022.h),
 
-                            
                               CustomTextField(
                                 hintText: l10n.enterYourPassword,
                                 keyboardType: TextInputType.visiblePassword,
@@ -200,7 +196,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 obscureText: !cubit.isScure,
                               ),
 
-                             
                               Padding(
                                 padding:
                                     EdgeInsets.symmetric(horizontal: 0.04.w),
@@ -227,9 +222,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
 
-                              SizedBox(height: 0.025.h),
+                              CheckboxListTile(
+                                value: cubit.isSupervisor,
+                                onChanged: (value) => cubit.changeRole(value ?? false),
+                                title: Text(l10n.loginAsSupervisor, style: textTheme.bodyLarge),
+                                activeColor: AppColors.primary,
+                                controlAffinity: ListTileControlAffinity.leading,
+                                contentPadding: EdgeInsets.symmetric(horizontal: 0.05.w),
+                              ),
 
-                              
+                              SizedBox(height: 0.015.h),
+
                               Padding(
                                 padding:  EdgeInsets.symmetric(horizontal: 0.03.w),
                                 child: GrediantButton(
@@ -248,13 +251,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                   onTap: () async {
                                     if (_formKey.currentState!.validate()) {
                                       final input = emailController.text.trim();
-                                      // TODO(API): take the role and the profile from the login response
-                                      final supervisor = input.toLowerCase() == 'supervisor';
+                                      final supervisor = cubit.isSupervisor;
                                       await Session.login(role: supervisor ? 'supervisor' : 'user');
                                       if (!context.mounted) return;
-                                      if (input.contains('@')) {
-                                        await context.read<ProfileCubit>().update({'email': input});
-                                      }
+                                      final key = input.contains('@')
+                                          ? 'email'
+                                          : RegExp(r'^\+?\d+$').hasMatch(input)
+                                              ? 'phone'
+                                              : 'name';
+                                      await context.read<ProfileCubit>().update({key: input});
                                       if (!context.mounted) return;
                                       Navigator.pushAndRemoveUntil(
                                         context,
@@ -282,7 +287,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.03.h),
 
-                              
                               TextButton(
                                 onPressed: () {
                                   Navigator.pushReplacement(
@@ -314,7 +318,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               SizedBox(height: 0.03.h),
 
-                             
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [

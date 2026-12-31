@@ -2,30 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/responsive/inject_responsive_info.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/qr_widgets.dart';
-import 'package:isco_bus/features/qr_view/presentation/controller/cubit/qr_code_cubit.dart';
 
 class QrTopPillBar extends StatelessWidget {
   const QrTopPillBar({
     super.key,
-    required this.activeMode,
-    required this.onTodayQrTap,
-    required this.onScanQrTap,
+    this.isScan = false,
+    this.onTap,
   });
 
-  final QrScreenMode activeMode;
-  final VoidCallback onTodayQrTap;
-  final VoidCallback onScanQrTap;
+  final bool isScan;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final isScan = activeMode == QrScreenMode.payment;
     final l10n = context.l10n;
     final onPrimary = Theme.of(context).colorScheme.onPrimary;
 
     return Column(
       children: [
         GestureDetector(
-          onTap: isScan ? onTodayQrTap : onScanQrTap,
+          onTap: onTap,
           child: Container(
             width: (0.34.w).clamp(120.0, 160.0),
             height: 42,

@@ -23,7 +23,7 @@ class RequestLineHeaderBanner extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/bus-700 3.png',
+            'assets/images/bus_700_3.png',
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) => ColoredBox(
               color: scheme.surfaceContainerHighest,

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/network/local/package_store.dart';
 
-// an expired package no longer counts
 bool get isSubscribed => PackageStore.all().any((p) => p.end.isAfter(DateTime.now()));
 
 void showNotSubscribed(BuildContext context) {
@@ -24,7 +23,7 @@ void showNotSubscribed(BuildContext context) {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/images/662218 1.png', height: 208),
+                Image.asset('assets/images/alert_exclamation.png', height: 208),
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 48),

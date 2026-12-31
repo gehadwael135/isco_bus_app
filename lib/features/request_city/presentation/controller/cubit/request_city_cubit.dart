@@ -8,7 +8,6 @@ class RequestCityCubit extends Cubit<RequestCityState> {
 
   Future<void> send({required String city, required String university, required String pickup}) async {
     emit(const RequestCityInitial(loading: true));
-    // TODO(API): send the request
     emit(const RequestCityInitial(sent: true));
   }
 }

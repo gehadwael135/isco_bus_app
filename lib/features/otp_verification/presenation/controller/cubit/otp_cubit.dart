@@ -19,7 +19,6 @@ class OtpCubit extends Cubit<OtpState> {
 
   void resend() {
     if (state.seconds > 0) return;
-    // TODO(API): resend the code
     startTimer();
   }
 

@@ -147,12 +147,12 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.enterFullCode)));
                         return;
                       }
-                      // TODO(API): verify the code
                       if (!widget.isNewAccount) {
                         push(context, const ResetPasswordScreen());
                         return;
                       }
-                      await Session.login();
+                      final accountType = context.read<ProfileCubit>().state.data['accountType'];
+                      await Session.login(role: accountType == 'Supervisor' ? 'supervisor' : 'user');
                       if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(
                         context,

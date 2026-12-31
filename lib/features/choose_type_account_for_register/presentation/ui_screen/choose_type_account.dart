@@ -87,6 +87,12 @@ class ChooseTypeAccount extends StatelessWidget {
                             title: l10n.company,
                             accountType: "Company",
                           ),
+                          SizedBox(height: 0.028.h),
+                          buildAccountTypeButton(
+                            context,
+                            title: l10n.supervisorTitle,
+                            accountType: "Supervisor",
+                          ),
                         ],
                       ),
                     ),

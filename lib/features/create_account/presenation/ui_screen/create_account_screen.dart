@@ -14,6 +14,7 @@ import 'package:isco_bus/features/complete_register/presentation/ui_screen/compa
 import 'package:isco_bus/features/complete_register/presentation/ui_screen/complete_register_screen.dart';
 import 'package:isco_bus/features/create_account/presenation/controller/cubit/create_account_cubit.dart';
 import 'package:isco_bus/features/login_screen/presentation/ui_screen/login_screen.dart';
+import 'package:isco_bus/features/otp_verification/presenation/ui_screen/otp_verification_screen.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
 
 class CreateAccountScreen extends StatefulWidget {
@@ -67,7 +68,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           right: 0,
                           height: 0.48.h,
                           child: Image.asset(
-                            "assets/images/Union (1).png",
+                            "assets/images/wave_lines_1.png",
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -293,7 +294,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           });
                           if (!context.mounted) return;
                           final type = widget.accountType.trim();
-                          if (type == "Student") {
+                          if (type == "Supervisor") {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const OtpVerificationScreen(isNewAccount: true),
+                              ),
+                            );
+                          } else if (type == "Student") {
                             Navigator.push(
                               context,
                               MaterialPageRoute(

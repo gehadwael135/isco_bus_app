@@ -13,7 +13,7 @@ class ProfileAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundImage: photo == null
-          ? const AssetImage('assets/images/OIP.png')
+          ? const AssetImage('assets/images/profile_placeholder.png')
           : MemoryImage(base64Decode(photo)) as ImageProvider,
     );
   }

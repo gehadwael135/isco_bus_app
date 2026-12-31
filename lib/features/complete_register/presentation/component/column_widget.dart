@@ -64,7 +64,7 @@ class ColumnWidget extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
-                                "assets/images/Group 7.png",
+                                "assets/images/cloud_upload.png",
                                 width: 0.1.w,
                                 fit: BoxFit.contain,
                               ),

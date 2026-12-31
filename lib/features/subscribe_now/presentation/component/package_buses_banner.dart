@@ -16,7 +16,7 @@ class PackageBusesBanner extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/LKLK 2.png',
+            'assets/images/isco_bus_fleet.png',
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) => Container(
               color: Colors.black87,

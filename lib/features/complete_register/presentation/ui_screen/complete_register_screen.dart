@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:isco_bus/features/profile_view/presentation/controller/cubit/profile_cubit.dart';
 import 'package:isco_bus/core/widgets/go_home.dart';
 import 'package:isco_bus/features/otp_verification/presenation/ui_screen/otp_verification_screen.dart';
@@ -67,7 +68,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                           right: 0,
                           height: 0.48.h,
                           child: Image.asset(
-                            "assets/images/Union (2).png",
+                            "assets/images/wave_lines_2.png",
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -280,7 +281,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               .colorScheme
                                               .surfaceContainerHighest,
                                       child: Image.asset(
-                                        "assets/images/Oval.png",
+                                        "assets/images/avatar_male.png",
                                         width: 0.2.w,
                                       ),
                                     ),
@@ -324,7 +325,7 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                                               .colorScheme
                                               .surfaceContainerHighest,
                                       child: Image.asset(
-                                        "assets/images/Oval (1).png",
+                                        "assets/images/avatar_female.png",
                                         width: 0.2.w,
                                       ),
                                     ),
@@ -375,7 +376,10 @@ class _CompleteRegisterScreenState extends State<CompleteRegisterScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
                           return;
                         }
+                        final card = base64Encode(await cubit.cardImage!.readAsBytes());
+                        if (!context.mounted) return;
                         await context.read<ProfileCubit>().update({
+                          'card': card,
                           'university': selectedUniversity.value ?? '',
                           'faculty': selectedFaculty.value ?? '',
                           'year': selectedAcademicYear.value ?? '',

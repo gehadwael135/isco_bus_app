@@ -70,7 +70,7 @@ class SubscribeNowScreen extends StatelessWidget {
                             ),
                             SizedBox(height: 0.025.h),
                            SizedBox(width: 0.9.w,
-                            child: Image.asset("assets/images/Group 19.png",fit: BoxFit.fill,)),
+                            child: Image.asset("assets/images/university_logos.png",fit: BoxFit.fill,)),
                             SizedBox(height: 0.023.h),
                             Text(
                               l10n.iscobusArrivalUniversities,

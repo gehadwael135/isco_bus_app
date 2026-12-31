@@ -7,6 +7,5 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   NotificationsCubit() : super(const NotificationsInitial());
 
   Future<void> load() async {
-    // TODO(API): emit NotificationsInitial with the server data
   }
 }

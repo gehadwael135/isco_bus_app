@@ -92,6 +92,9 @@ class AppLocalizations {
   String get copied => tr('copied');
   String get supervisorTitle => tr('supervisorTitle');
   String get scannedCount => tr('scannedCount');
+  String get loginAsSupervisor => tr('loginAsSupervisor');
+  String get invalidQr => tr('invalidQr');
+  String get alreadyScanned => tr('alreadyScanned');
   String get scanQrAction => tr('scanQrAction');
   String get cameraError => tr('cameraError');
   String get notSubscribed => tr('notSubscribed');
@@ -111,6 +114,8 @@ class AppLocalizations {
   String get noPackages => tr('noPackages');
   String get endDate => tr('endDate');
 
+  String get passengerNotSubscribed => tr('passengerNotSubscribed');
+
   bool get isArabic => locale.languageCode == 'ar';
 
   String accountTypeLabel(String type) {
@@ -121,6 +126,8 @@ class AppLocalizations {
         return doctorUniversity;
       case 'Company':
         return company;
+      case 'Supervisor':
+        return supervisorTitle;
       default:
         return type;
     }

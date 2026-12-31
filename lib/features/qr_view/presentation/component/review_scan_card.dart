@@ -1,17 +1,19 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:isco_bus/core/widgets/grediant_button.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/qr_widgets.dart';
+import 'package:isco_bus/features/supervisor/domain/entities/passenger.dart';
 
 class ReviewScanCard extends StatelessWidget {
   const ReviewScanCard({
     super.key,
-    required this.data,
+    required this.passenger,
     required this.onAccept,
     required this.onReject,
   });
 
-  final Map<String, String> data;
+  final Passenger passenger;
   final VoidCallback onAccept;
   final VoidCallback onReject;
 
@@ -45,25 +47,21 @@ class ReviewScanCard extends StatelessWidget {
         const SizedBox(height: 4),
         AspectRatio(
           aspectRatio: 1.9,
-          child: Image.asset(
-            'assets/images/id_card.png',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => ColoredBox(
-              color: scheme.surfaceContainerHighest,
-              child: Icon(
-                Icons.badge_outlined,
-                size: 48,
-                color: scheme.onSurfaceVariant,
-              ),
-            ),
-          ),
+          child: passenger['card'].isEmpty
+              ? ColoredBox(
+                  color: scheme.surfaceContainerHighest,
+                  child: Icon(Icons.badge_outlined, size: 48, color: scheme.onSurfaceVariant),
+                )
+              : Image.memory(base64Decode(passenger['card']), fit: BoxFit.cover),
         ),
         const SizedBox(height: 10),
         Row(
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 40,
-              backgroundImage: AssetImage('assets/images/OIP.png'),
+              backgroundImage: passenger['photo'].isEmpty
+                  ? const AssetImage('assets/images/profile_placeholder.png')
+                  : MemoryImage(base64Decode(passenger['photo'])) as ImageProvider,
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -81,7 +79,7 @@ class ReviewScanCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    data['name']!,
+                    passenger.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -91,7 +89,7 @@ class ReviewScanCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    data['email']!,
+                    passenger['email'],
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -106,13 +104,13 @@ class ReviewScanCard extends StatelessWidget {
         ),
         _field(context, l10n.university, 'university'),
         _pair(
-          _field(context, l10n.academicYear, 'academicYear'),
+          _field(context, l10n.academicYear, 'year'),
           _field(context, l10n.city, 'city'),
           inset: 24,
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: _field(context, l10n.place, 'line'),
+          child: _field(context, l10n.place, 'place'),
         ),
         _pair(
           _field(context, l10n.remainingDays, 'remainingDays'),
@@ -168,6 +166,11 @@ class ReviewScanCard extends StatelessWidget {
         ),
       );
 
+  String _value(BuildContext context, String key) {
+    final value = passenger[key];
+    return value.isEmpty ? '—' : value;
+  }
+
   Widget _field(BuildContext context, String label, String key) {
     final scheme = Theme.of(context).colorScheme;
     return Column(
@@ -189,7 +192,7 @@ class ReviewScanCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
-            data[key]!,
+            _value(context, key),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant),

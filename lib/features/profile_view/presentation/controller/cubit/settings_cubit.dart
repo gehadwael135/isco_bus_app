@@ -66,7 +66,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Today',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFB71C1C),
-      'busImage': 'assets/images/isco 2.png',
+      'busImage': 'assets/images/red_bus_rear_2.png',
     },
     {
       'rideId': '518333268',
@@ -74,7 +74,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Tuesday/2/2025',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFC5A059),
-      'busImage': 'assets/images/pposa 2.png',
+      'busImage': 'assets/images/gold_bus_rear_2.png',
     },
     {
       'rideId': '208333214',
@@ -82,7 +82,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Monday/2/2025',
       'statusText': 'Is Complete',
       'statusColor': Colors.grey.shade500,
-      'busImage': 'assets/images/lkkfa 2.png',
+      'busImage': 'assets/images/white_bus_rear_2.png',
     },
     {
       'rideId': '548333551',
@@ -90,7 +90,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Sunday/2/2025',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFB71C1C),
-      'busImage': 'assets/images/isco 2.png',
+      'busImage': 'assets/images/red_bus_rear_2.png',
     },
     {
       'rideId': '328333214',
@@ -98,7 +98,7 @@ class SettingsCubit extends Cubit<SettingsState> {
       'date': 'Thursday/2/2025',
       'statusText': 'Is Complete',
       'statusColor': const Color(0xFFC5A059),
-      'busImage': 'assets/images/pposa 2.png',
+      'busImage': 'assets/images/gold_bus_rear_2.png',
     },
   ];
 

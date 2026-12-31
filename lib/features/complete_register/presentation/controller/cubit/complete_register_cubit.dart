@@ -90,7 +90,7 @@ class CompleteRegisterCubit extends Cubit<CompleteRegisterState> {
   final picker = ImagePicker();
   XFile? cardImage;
   Future<XFile?> pickImagCard() async{
-   cardImage=await picker.pickImage(source: ImageSource.gallery);
+   cardImage=await picker.pickImage(source: ImageSource.gallery, maxWidth: 800, imageQuality: 70);
     if ( cardImage != null) {
       emit(AddCardImageSSuccess());
     }

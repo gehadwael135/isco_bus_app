@@ -34,7 +34,7 @@ class ThankYouRideOverlay extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset(
-              'assets/images/1412067 1.png',
+              'assets/images/route_pin.png',
               width: iconSize,
               height: iconSize,
               fit: BoxFit.contain,

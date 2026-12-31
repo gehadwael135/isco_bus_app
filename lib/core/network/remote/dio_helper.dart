@@ -1,10 +1,8 @@
-
 import 'package:dio/dio.dart';
 
 class DioHelper {
   static late Dio dio;
 
-  // Initialize Dio
   static void init() {
     dio = Dio(
       BaseOptions(
@@ -16,8 +14,6 @@ class DioHelper {
     );
   }
 
-
-  // GET
   static Future<Response> getData({
     required String path,
     Map<String, dynamic>? query,
@@ -36,8 +32,6 @@ class DioHelper {
     );
   }
 
-  
-  // POST
   static Future<Response> postData({
     required String path,
     dynamic data,
@@ -58,8 +52,6 @@ class DioHelper {
     );
   }
 
-  
-  // PUT
   static Future<Response> putData({
     required String path,
     dynamic data,
@@ -80,8 +72,6 @@ class DioHelper {
     );
   }
 
- 
-  // DELETE
   static Future<Response> deleteData({
     required String path,
     dynamic data,

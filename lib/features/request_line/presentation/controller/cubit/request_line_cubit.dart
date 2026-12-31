@@ -21,9 +21,9 @@ class RequestLineCubit extends Cubit<RequestLineState> {
     '8:30',
   ];
 final List<String> busBadges = const [
-    'assets/images/1 1.png',
-    'assets/images/2 1.png',
-    'assets/images/3 1.png',
+    'assets/images/red_bus_side.png',
+    'assets/images/gold_bus_side.png',
+    'assets/images/dark_red_bus_side.png',
     
   ];
   void selectTime(String time) {

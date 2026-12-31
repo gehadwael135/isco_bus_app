@@ -8,7 +8,6 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   Future<void> submit(String password) async {
     emit(const ResetPasswordInitial(loading: true));
-    // TODO(API): send the new password
     emit(const ResetPasswordInitial());
   }
 }

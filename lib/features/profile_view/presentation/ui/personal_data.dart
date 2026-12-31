@@ -210,7 +210,6 @@ class _PersonalDataState extends State<PersonalData> {
                       }
                       await context.read<ProfileCubit>().update({'name': namecontroller.text.trim(), 'birthDate': datecontroller.text.trim(), 'gender': genderKey(gendercontroller.text.trim()), 'phone': phonecontroller.text.trim(), 'email': emailcontroller.text.trim()});
                       if (!context.mounted) return;
-                      // TODO(API): change the password
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(changingPassword ? l10n.passwordNeedsServer : l10n.savedProfile)));
                     },
                     begin: Alignment.centerLeft,

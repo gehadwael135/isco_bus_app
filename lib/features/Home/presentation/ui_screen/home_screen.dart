@@ -94,7 +94,7 @@ class HomeScreen extends StatelessWidget {
                                               : imgH * 0.95,
                                           width: imgW,
                                           child: Image.asset(
-                                            "assets/images/bus 1.png",
+                                            "assets/images/home_bus.png",
                                             fit: BoxFit.contain,
                                           ),
                                         ),
@@ -105,7 +105,7 @@ class HomeScreen extends StatelessWidget {
                                           child: SizedBox(
                                             height: imgH * 0.36,
                                             child: Image.asset(
-                                              "assets/images/Car.png",
+                                              "assets/images/car.png",
                                               width: (imgW * 0.68).clamp(
                                                 140.0,
                                                 230.0,
@@ -196,7 +196,7 @@ class HomeScreen extends StatelessWidget {
                               Expanded(
                                 child: buildActionButton(
                                   context,
-                                  "assets/images/location-location-pin-location-icon-transparent-free-png 1.png",
+                                  "assets/images/location_pin.png",
                                   l10n.driveMap,
                                   compact,
                                   () => isSubscribed ? push(context, DriveMapScreen()) : showNotSubscribed(context),
@@ -206,7 +206,7 @@ class HomeScreen extends StatelessWidget {
                               Expanded(
                                 child: buildActionButton(
                                   context,
-                                  "assets/images/opop 1.png",
+                                  "assets/images/qr_code_icon.png",
                                   l10n.myQrCode,
                                   compact,
                                   () => isSubscribed ? push(context, const QrViewScreen(initialMode: QrScreenMode.todayQr)) : showNotSubscribed(context),
@@ -329,19 +329,19 @@ class HomeScreen extends StatelessWidget {
           children: [
             const SizedBox(height: 4),
             Image.asset(
-              "assets/images/Group 16.png",
+              "assets/images/map_dot.png",
               width: compact ? 20 : 24,
               height: compact ? 20 : 24,
               fit: BoxFit.contain,
             ),
             Image.asset(
-              "assets/images/Line 3.png",
+              "assets/images/route_line.png",
               width: 4,
               height: compact ? 36 : 50,
               fit: BoxFit.fill,
             ),
             Image.asset(
-              "assets/images/LocationMarker.png",
+              "assets/images/location_marker.png",
               width: compact ? 22 : 26,
               height: compact ? 22 : 26,
               fit: BoxFit.contain,
@@ -365,7 +365,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Image.asset(
-                      "assets/images/Vector.png",
+                      "assets/images/swap_vertical.png",
                       width: 18,
                       height: 18,
                       fit: BoxFit.contain,

@@ -4,6 +4,10 @@ const Map<String, Map<String, String>> appTranslations = {
 };
 
 const Map<String, String> _en = {
+  'passengerNotSubscribed': 'This passenger has no active subscription',
+  'loginAsSupervisor': 'Log in as supervisor',
+  'invalidQr': 'This QR code is not valid',
+  'alreadyScanned': 'This passenger was already scanned today',
   'noPackages': 'You have no packages yet',
   'endDate': 'End date',
   'userNameRequired': 'User name is required',
@@ -426,6 +430,10 @@ const Map<String, String> _en = {
 };
 
 const Map<String, String> _ar = {
+  'passengerNotSubscribed': 'هذا الراكب ليس لديه اشتراك فعال',
+  'loginAsSupervisor': 'الدخول كمشرف',
+  'invalidQr': 'رمز الاستجابة غير صالح',
+  'alreadyScanned': 'تم مسح هذا الراكب اليوم بالفعل',
   'noPackages': 'لا توجد لديك باقات بعد',
   'endDate': 'تاريخ الانتهاء',
   'userNameRequired': 'اسم المستخدم مطلوب',

@@ -61,7 +61,7 @@ class _CompanyCompleteRegisterState extends State<CompanyCompleteRegister> {
                           right: 0,
                           height: 0.48.h,
                           child: Image.asset(
-                            "assets/images/Union (2).png",
+                            "assets/images/wave_lines_2.png",
                             fit: BoxFit.cover,
                           ),
                         ),

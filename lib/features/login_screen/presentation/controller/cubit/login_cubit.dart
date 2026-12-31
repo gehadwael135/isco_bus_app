@@ -12,4 +12,11 @@ class LoginCubit extends Cubit<LoginState> {
 
     emit(SecureSuccess());
   }
+
+  bool isSupervisor = false;
+
+  void changeRole(bool supervisor) {
+    isSupervisor = supervisor;
+    emit(RoleChanged());
+  }
 }

@@ -2,6 +2,8 @@ import 'package:isco_bus/features/qr_view/presentation/component/save_qr.dart';
 import 'package:bloc/bloc.dart';
 import 'package:isco_bus/core/localization/app_localizations.dart';
 import 'package:meta/meta.dart';
+import 'package:isco_bus/core/network/local/scan_store.dart';
+import 'package:isco_bus/features/supervisor/domain/entities/passenger.dart';
 
 part 'qr_code_state.dart';
 
@@ -17,63 +19,61 @@ class QrCodeCubit extends Cubit<QrCodeState> {
         {'type': l10n.returnTrip, 'time': l10n.scanHist6},
       ];
 
-  Map<String, String> reviewFor(AppLocalizations l10n) => {
-        'name': 'Abdelrhman Kamal Abdelshakor',
-        'email': 'abdelrhman77@iscoBus.com',
-        'university': l10n.zagazigNationalUniversitySingle,
-        'city': l10n.cityZagazig,
-        'academicYear': '3',
-        'line': '2',
-        'remainingDays': '30',
-        'remainingAmount': l10n.amountEgp('1500'),
-      };
-
   void setMode(QrScreenMode mode) {
-    final String payload = switch (mode) {
-      QrScreenMode.returnCard => 'ISCOBUS-TRIP-01-RETURN',
-      QrScreenMode.todayQr => 'ISCOBUS-TODAY-QR-888333',
-      QrScreenMode.qrDetail => 'ISCOBUS-DETAIL-QR-777',
-      QrScreenMode.qrCreated => 'ISCOBUS-CREATED-QR-999',
-      _ => state.qrPayload,
-    };
+    switch (mode) {
+      case QrScreenMode.todayQr:
+      case QrScreenMode.scanDone:
+      case QrScreenMode.qrCreated:
+        _showToday();
+      case QrScreenMode.returnCard:
+        _emit(mode, payload: 'ISCOBUS-TRIP-01-RETURN');
+      case QrScreenMode.qrDetail:
+        _emit(mode, payload: 'ISCOBUS-DETAIL-QR-777');
+      default:
+        _emit(mode);
+    }
+  }
+
+  void refresh() {
+    const todayModes = [QrScreenMode.todayQr, QrScreenMode.scanDone, QrScreenMode.qrCreated];
+    if (todayModes.contains(state.mode)) _showToday();
+  }
+
+  Future<void> confirmScan() async {
+    await ScanStore.markSeen(Passenger.current().id);
+    if (!isClosed) _showToday();
+  }
+
+  void _showToday() {
+    final passenger = Passenger.current();
+    ScanStore.register(passenger);
+    final record = ScanStore.todayFor(passenger.id);
+    final mode = record == null
+        ? QrScreenMode.todayQr
+        : record.seen
+            ? QrScreenMode.qrCreated
+            : QrScreenMode.scanDone;
 
     emit(
       QrCodeUpdated(
         mode: mode,
-        qrPayload: payload,
-        codeNumber: state.codeNumber,
+        qrPayload: passenger.toQr(),
+        codeNumber: passenger.code,
+        userName: passenger.name,
+        accountType: passenger['accountType'],
       ),
     );
   }
 
-  void submitPaymentCode(String code) {
-    final cleaned = code.trim().isEmpty ? '******123' : code.trim();
+  void _emit(QrScreenMode mode, {String? payload, String message = ''}) {
     emit(
       QrCodeUpdated(
-        mode: QrScreenMode.reviewScan,
-        qrPayload: 'ISCOBUS-PAY-$cleaned',
-        codeNumber: cleaned,
-      ),
-    );
-  }
-
-  void acceptReview() {
-    emit(
-      QrCodeUpdated(
-        mode: QrScreenMode.scanDone,
-        qrPayload: state.qrPayload,
-        codeNumber: state.codeNumber,
-      ),
-    );
-  }
-
-  void rejectReview(String message) {
-    emit(
-      QrCodeUpdated(
-        mode: QrScreenMode.payment,
-        qrPayload: state.qrPayload,
+        mode: mode,
+        qrPayload: payload ?? state.qrPayload,
         codeNumber: state.codeNumber,
         statusMessage: message,
+        userName: state.userName,
+        accountType: state.accountType,
       ),
     );
   }
@@ -87,14 +87,5 @@ class QrCodeCubit extends Cubit<QrCodeState> {
     }
   }
 
-  void notify(String message) {
-    emit(
-      QrCodeUpdated(
-        mode: state.mode,
-        qrPayload: state.qrPayload,
-        codeNumber: state.codeNumber,
-        statusMessage: message,
-      ),
-    );
-  }
+  void notify(String message) => _emit(state.mode, message: message);
 }

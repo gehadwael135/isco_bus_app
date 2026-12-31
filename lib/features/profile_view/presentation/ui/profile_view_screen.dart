@@ -200,7 +200,7 @@ class ProfileViewScreen extends StatelessWidget {
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(10),
                                         child: Image.asset(
-                                          "assets/images/isco 1.png",
+                                          "assets/images/red_bus_rear.png",
                                           width: (0.2.w).clamp(64.0, 96.0),
                                           height: (0.085.h).clamp(54.0, 78.0),
                                           fit: BoxFit.cover,
@@ -368,7 +368,6 @@ class ProfileViewScreen extends StatelessWidget {
   }
 
   void showDeleteAccountSheet(BuildContext context, SettingsCubit cubit) {
-    // the sheet builder below has its own context that dies with the sheet
     final pageContext = context;
     showModalBottomSheet(
       showDragHandle: false,
@@ -748,6 +747,7 @@ class ProfileViewScreen extends StatelessWidget {
                           child: GrediantButton(
                             height: (0.055.h).clamp(40.0, 52.0),
                             onTap: () {
+                              context.read<ProfileCubit>().clear();
                               Session.logout();
                               Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
                                 MaterialPageRoute(builder: (_) => const LoginOrRegisterScreen()),

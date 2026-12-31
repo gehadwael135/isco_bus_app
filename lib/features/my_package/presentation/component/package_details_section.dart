@@ -236,7 +236,7 @@ class BusTopViewSection extends StatelessWidget {
       padding: EdgeInsets.only(top: 0.01.h, bottom: 0.07.h),
       
       child: Image.asset(
-        'assets/images/ipiof 2.png',
+        'assets/images/bus_top_view.png',
         width: double.infinity,
         fit: BoxFit.fitWidth,
         errorBuilder: (context, error, stackTrace) => SizedBox(

@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:isco_bus/features/qr_view/presentation/component/scan_camera_box.dart';
 import 'package:isco_bus/features/bottom_navigation/presentation/controller/cubit/bottom_navigation_cubit.dart';
 import 'dart:ui';
 
@@ -11,7 +10,6 @@ import 'package:isco_bus/core/widgets/grediant_button.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/qr_matrix_box.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/qr_top_pill_bar.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/qr_widgets.dart';
-import 'package:isco_bus/features/qr_view/presentation/component/review_scan_card.dart';
 import 'package:isco_bus/features/qr_view/presentation/component/trip_qr_card_view.dart';
 import 'package:isco_bus/features/qr_view/presentation/controller/cubit/qr_code_cubit.dart';
 
@@ -25,15 +23,7 @@ class QrViewScreen extends StatefulWidget {
 }
 
 class _QrViewScreenState extends State<QrViewScreen> {
-  final _codeController = TextEditingController();
-
   static const double _navBarSpace = 120;
-
-  @override
-  void dispose() {
-    _codeController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +60,9 @@ class _QrViewScreenState extends State<QrViewScreen> {
             }
 
             final overlay = _overlay(cubit, state);
+            final navigation = context.read<BottomNavigationCubit?>();
 
-            return Stack(
+            final body = Stack(
               children: [
                 Positioned.fill(
                   bottom: null,
@@ -94,40 +85,28 @@ class _QrViewScreenState extends State<QrViewScreen> {
                           20,
                           _navBarSpace,
                         ),
-                        child: mode == QrScreenMode.reviewScan
-                            ? Column(
-                                children: [
-                                  ReviewScanCard(
-                                    data: cubit.reviewFor(context.l10n),
-                                    onAccept: cubit.acceptReview,
-                                    onReject: () => cubit.rejectReview(
-                                      context.l10n.rejected,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                children: [
-                                  QrTopPillBar(
-                                    activeMode: mode,
-                                    onTodayQrTap: () =>
-                                        cubit.setMode(QrScreenMode.todayQr),
-                                    onScanQrTap: () =>
-                                        cubit.setMode(QrScreenMode.payment),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  if (mode == QrScreenMode.payment)
-                                    ..._payment(cubit, state)
-                                  else
-                                    ..._today(cubit, state),
-                                ],
-                              ),
+                        child: Column(
+                          children: [
+                            QrTopPillBar(onTap: () => cubit.setMode(QrScreenMode.todayQr)),
+                            const SizedBox(height: 20),
+                            ..._today(cubit, state),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
                 if (overlay != null) Positioned.fill(child: overlay),
               ],
+            );
+
+            if (navigation == null) return body;
+            return BlocListener<BottomNavigationCubit, BottomNavigationState>(
+              bloc: navigation,
+              listenWhen: (previous, current) =>
+                  previous.currentIndex != current.currentIndex && current.currentIndex == 3,
+              listener: (_, __) => cubit.refresh(),
+              child: body,
             );
           },
         ),
@@ -138,7 +117,7 @@ class _QrViewScreenState extends State<QrViewScreen> {
   List<Widget> _today(QrCodeCubit cubit, QrCodeState state) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final scanned = state.mode == QrScreenMode.qrCreated;
+    final scanned = state.mode == QrScreenMode.qrCreated || state.mode == QrScreenMode.scanDone;
     Widget blur(Widget child) => scanned
         ? ImageFiltered(
             imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
@@ -205,22 +184,6 @@ class _QrViewScreenState extends State<QrViewScreen> {
             onTap: () => cubit.saveQr(saved: l10n.savedStatus, failed: l10n.saveFailed),
           ),
         ],
-      ),
-    ];
-  }
-
-  List<Widget> _payment(QrCodeCubit cubit, QrCodeState state) {
-    final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    return [
-      // the camera only runs while the QR tab is visible
-      if ((context.watch<BottomNavigationCubit?>()?.state.currentIndex ?? 3) == 3)
-        ScanCameraBox(onCode: cubit.submitPaymentCode),
-      const SizedBox(height: 32),
-      CodeField(
-        label: l10n.enterCode,
-        controller: _codeController,
-        onSubmitted: cubit.submitPaymentCode,
       ),
     ];
   }
@@ -356,16 +319,18 @@ class _QrViewScreenState extends State<QrViewScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                'Abdelrhman',
-                style: TextStyle(
+              Text(
+                state.userName.split(' ').first,
+                style: const TextStyle(
                   fontSize: 18,
                   color: Color(0xFFA00000),
                   fontWeight: FontWeight.w800,
                 ),
               ),
               Text(
-                l10n.studentIscobusApp,
+                state.accountType == 'Student'
+                    ? l10n.studentIscobusApp
+                    : l10n.accountTypeLabel(state.accountType),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -384,7 +349,7 @@ class _QrViewScreenState extends State<QrViewScreen> {
                 borderRadius: 12,
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
-                onTap: () => cubit.setMode(QrScreenMode.qrCreated),
+                onTap: cubit.confirmScan,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -405,7 +370,9 @@ class _QrViewScreenState extends State<QrViewScreen> {
     }
 
     return GestureDetector(
-      onTap: () => cubit.setMode(QrScreenMode.todayQr),
+      onTap: () => state.mode == QrScreenMode.scanDone
+          ? cubit.confirmScan()
+          : cubit.setMode(QrScreenMode.todayQr),
       child: ColoredBox(
         color: Colors.black.withValues(
           alpha: state.mode == QrScreenMode.scanDone ? 0.5 : 0.68,
