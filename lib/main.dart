@@ -12,6 +12,13 @@ import 'package:isco_bus/features/splash_screen/presentation/ui_screen/splash_sc
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+ 
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  var tries = 0;
+  while (view.physicalSize.isEmpty && tries < 100) {
+    await Future.delayed(const Duration(milliseconds: 20));
+    tries++;
+  }
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   await CacheHelper.init();
   DioHelper.init();
